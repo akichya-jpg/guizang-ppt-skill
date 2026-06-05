@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WisCode 桌面客户端核心技术亮点汇报 · Enterprise Deck</title>
+<style>
+  :root{
+    /* Enterprise visual tokens. Replace these after brand direction is provided. */
+    --paper:#f7f6f1;
+    --surface:#ffffff;
+    --surface-muted:#eceae2;
+    --ink:#101010;
+    --ink-soft:#2c2c2c;
+    --muted:#686868;
+    --line:#d8d5cc;
+    --line-strong:#101010;
+    --accent:#0057ff;
+    --accent-strong:#0043c7;
+    --accent-on:#ffffff;
+    --warning:#ff5a1f;
+    --success:#c8ff00;
+    --grid:rgba(16,16,16,.07);
+    --nav-safe-bottom:8vh;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"SF Mono","JetBrains Mono","Cascadia Code","Consolas","Liberation Mono",monospace;
+    --ease:cubic-bezier(.2,0,.38,.9);
+  }
+
+  *{box-sizing:border-box}
+  html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans);font-feature-settings:"tnum","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{letter-spacing:0}
+  #deck{position:fixed;inset:0;display:flex;width:10000vw;height:100vh;transition:transform .72s var(--ease);will-change:transform;z-index:2}
+  .slide{position:relative;width:100vw;height:100vh;flex:0 0 100vw;overflow:hidden;background:var(--paper);color:var(--ink);padding:5.2vh 5vw 6.8vh;display:flex;flex-direction:column}
+  .slide::before{content:"";position:absolute;inset:5.2vh 5vw 6.8vh;pointer-events:none;background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px calc(100% / 12));z-index:0}
+  .slide.dark{background:var(--ink);color:var(--paper)}
+  .slide.dark::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px calc(100% / 12))}
+  .slide.accent{background:var(--accent);color:var(--accent-on)}
+  .slide.accent::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px calc(100% / 12))}
+  .slide.grey{background:var(--surface-muted)}
+
+  .e-canvas{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto;gap:3.2vh;min-height:100%;width:100%}
+  .e-chrome{display:flex;align-items:flex-start;justify-content:space-between;border-top:2px solid currentColor;padding-top:14px;font-family:var(--mono);font-size:14px;line-height:1.3;letter-spacing:0;text-transform:uppercase;color:currentColor}
+  .e-chrome .left,.e-chrome .right{display:flex;gap:18px;align-items:center}
+  .e-chrome .right{text-align:right;color:inherit;opacity:.68}
+  .e-tag{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 12px;background:var(--accent);color:var(--accent-on);font-family:var(--mono);font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0}
+  .e-tag.ink{background:var(--ink);color:var(--paper)}
+  .dark .e-tag.ink{background:var(--paper);color:var(--ink)}
+  .e-tag.line{background:transparent;color:currentColor;border:1px solid currentColor}
+  .e-foot{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid currentColor;padding-top:12px;font-family:var(--mono);font-size:14px;line-height:1.35;letter-spacing:0;text-transform:uppercase;opacity:.72}
+  .e-foot strong{font-family:var(--sans);font-size:18px;letter-spacing:0}
+
+  .e-hero{margin:0;font-size:min(8.4vw,15vh);line-height:.98;font-weight:800;letter-spacing:0}
+  .e-title-xl{margin:0;font-size:min(5.6vw,10vh);line-height:1.04;font-weight:800;letter-spacing:0}
+  .e-title-lg{margin:0;font-size:min(4.2vw,7.6vh);line-height:1.08;font-weight:800;letter-spacing:0}
+  .e-title-md{margin:0;font-size:min(2.4vw,4.6vh);line-height:1.18;font-weight:800;letter-spacing:0}
+  .e-kicker{font-family:var(--mono);font-size:14px;font-weight:600;line-height:1.3;text-transform:uppercase;color:var(--accent);letter-spacing:0}
+  .dark .e-kicker,.accent .e-kicker{color:var(--success)}
+  .e-lead{font-size:max(24px,1.5vw);line-height:1.45;font-weight:500;color:var(--ink-soft);margin:0}
+  .dark .e-lead,.accent .e-lead{color:rgba(255,255,255,.84)}
+  .e-body{font-size:max(18px,1.05vw);line-height:1.58;font-weight:400;color:var(--ink-soft);margin:0}
+  .dark .e-body,.accent .e-body{color:rgba(255,255,255,.78)}
+  .e-body-sm{font-size:max(16px,.94vw);line-height:1.5;font-weight:500;color:var(--muted);margin:0}
+  .dark .e-body-sm,.accent .e-body-sm{color:rgba(255,255,255,.68)}
+  .e-meta{font-family:var(--mono);font-size:14px;font-weight:600;line-height:1.3;text-transform:uppercase;color:var(--muted);letter-spacing:0}
+
+  .e-frame{min-height:0;display:grid;gap:3vh}
+  .e-grid-12{display:grid;grid-template-columns:repeat(12,1fr);gap:2.6vh 1.6vw;align-items:start;min-height:0}
+  .span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-9{grid-column:span 9}.span-12{grid-column:span 12}
+  .e-split{display:grid;grid-template-columns:5fr 7fr;gap:4vw;align-items:start;min-height:0}
+  .e-split.reverse{grid-template-columns:7fr 5fr}
+  .e-two{display:grid;grid-template-columns:1fr 1fr;gap:3vw 3vh;align-items:start}
+  .e-three{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;align-items:stretch}
+  .e-four{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:2.6vh 2.6vw;min-height:0}
+  .e-six{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:2.2vh 2vw;min-height:0}
+  .e-stack{display:flex;flex-direction:column;gap:2vh}
+  .e-row{display:flex;align-items:center;gap:1.4vw;min-width:0}
+
+  .e-rule{height:1px;background:currentColor;opacity:.2;width:100%}
+  .e-rule.strong{height:2px;opacity:1}
+  .e-rule.accent{background:var(--accent);opacity:1;height:3px}
+  .e-vrule{width:1px;min-height:100%;background:currentColor;opacity:.2}
+  .e-highlight{background:var(--accent);color:var(--accent-on);padding:.02em .18em}
+  .e-ink-panel{background:var(--ink);color:var(--paper);padding:3vh 2.4vw}
+  .e-accent-panel{background:var(--accent);color:var(--accent-on);padding:3vh 2.4vw}
+
+  .e-block{background:var(--surface);padding:2.4vh 2vw;min-height:0;display:flex;flex-direction:column;gap:1.5vh;border-top:3px solid var(--accent)}
+  .e-block.ink{background:var(--ink);color:var(--paper);border-top-color:var(--success)}
+  .e-block.accent{background:var(--accent);color:var(--accent-on);border-top-color:var(--ink)}
+  .e-block.line{background:transparent;border:1px solid var(--line-strong);border-top-width:3px}
+  .e-block .num{font-family:var(--mono);font-size:min(4.8vw,8.4vh);line-height:.9;font-weight:800;color:var(--accent)}
+  .e-block.ink .num{color:var(--success)}
+  .e-block.accent .num{color:var(--accent-on)}
+  .e-block h3{margin:0;font-size:max(24px,1.65vw);line-height:1.25;font-weight:800}
+  .e-block p{margin:0;font-size:max(16px,.96vw);line-height:1.48;color:var(--muted);font-weight:500}
+  .e-block.ink p,.e-block.accent p{color:rgba(255,255,255,.78)}
+
+  .e-toc-card{background:var(--surface);padding:3vh 2vw;display:flex;flex-direction:column;gap:2vh;min-height:240px}
+  .e-toc-card.active{background:var(--ink);color:var(--paper)}
+  .e-toc-card.active .num{color:var(--success)}
+  .e-toc-list{display:grid;grid-template-columns:repeat(3,1fr);gap:2vh 3vw}
+  .e-toc-row{display:grid;grid-template-columns:56px 1fr;gap:18px;border-bottom:1px solid var(--line);padding:1.2vh 0 1.6vh}
+  .e-toc-row .num{font-family:var(--mono);font-weight:800;color:var(--accent);font-size:28px}
+
+  .e-process{display:grid;gap:1.8vh}
+  .e-step{display:grid;grid-template-columns:96px 1fr;gap:2vw;align-items:start;border-top:1px solid var(--line-strong);padding-top:1.8vh}
+  .e-step .num{font-family:var(--mono);font-size:min(4.5vw,7.6vh);line-height:.9;font-weight:800;color:var(--accent)}
+  .e-step.active{background:var(--ink);color:var(--paper);padding:2vh 2vw;border-top:0}
+  .e-step.active .num{color:var(--success)}
+
+  .e-kpi{font-family:var(--sans);font-size:min(10vw,17vh);line-height:.82;font-weight:900;letter-spacing:0}
+  .e-kpi .unit{font-size:.22em;font-weight:700;margin-left:.08em}
+  .e-data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw}
+  .e-data-card{border-top:3px solid var(--accent);padding-top:1.8vh}
+  .e-data-card .value{font-family:var(--sans);font-size:min(5vw,8.8vh);font-weight:900;line-height:.9}
+  .e-data-card .label{font-size:max(16px,.96vw);line-height:1.45;color:var(--muted);font-weight:500;margin-top:1.2vh}
+
+  .e-image{position:relative;width:100%;overflow:hidden;background:var(--surface-muted);display:flex;align-items:center;justify-content:center;min-height:260px}
+  .e-image img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
+  .e-image.fit-contain img{object-fit:contain}
+  .e-image.r-21x9{aspect-ratio:21/9;max-height:52vh}
+  .e-image.r-16x9{aspect-ratio:16/9;max-height:60vh}
+  .e-image.r-16x10{aspect-ratio:16/10;max-height:58vh}
+  .e-image.r-4x3{aspect-ratio:4/3;max-height:58vh}
+  .e-image::after{content:attr(data-caption);position:absolute;left:16px;bottom:14px;background:var(--accent);color:var(--accent-on);font-family:var(--mono);font-size:14px;font-weight:600;padding:8px 10px;text-transform:uppercase}
+  .e-placeholder{background:var(--surface-muted);border:1px solid var(--line);min-height:240px;display:grid;place-items:center;color:var(--muted);font-family:var(--mono);font-size:14px;font-weight:600;text-transform:uppercase}
+
+  .e-visual-anchor{display:flex;align-items:center;justify-content:center;min-width:0}
+  .e-visual-anchor.left{justify-content:flex-start}
+  .e-visual-anchor.top{align-items:flex-start}
+  .e-3d-icon{display:block;width:96px;height:96px;object-fit:contain;object-position:center center;flex:0 0 auto}
+  .e-3d-icon.s-48{width:48px;height:48px}
+  .e-3d-icon.s-56{width:56px;height:56px}
+  .e-3d-icon.s-72{width:72px;height:72px}
+  .e-3d-icon.s-96{width:96px;height:96px}
+  .e-3d-icon.s-128{width:128px;height:128px}
+  .e-3d-icon.s-160{width:160px;height:160px}
+  .e-lucide{display:inline-block;width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .e-lucide-18{width:18px;height:18px}
+  .e-lucide-20{width:20px;height:20px}
+  .e-lucide-24{width:24px;height:24px}
+  .e-lucide-32{width:32px;height:32px}
+  .e-icon-badge{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;background:var(--ink);color:var(--paper);flex:0 0 auto}
+  .e-icon-badge.accent{background:var(--accent);color:var(--accent-on)}
+  .e-icon-badge.line{background:transparent;color:currentColor;border:1px solid currentColor}
+  .dark .e-icon-badge{background:var(--paper);color:var(--ink)}
+
+  .e-compare{display:grid;grid-template-columns:1fr 1px 1fr;gap:3vw;align-items:stretch}
+  .e-case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.6vh 2.6vw}
+  .e-practice-zone{border:2px solid var(--ink);min-height:190px;padding:2.2vh 2vw;background:transparent}
+  .dark .e-practice-zone{border-color:var(--paper)}
+  .e-lines{display:grid;gap:2.2vh;margin-top:3vh}
+  .e-lines span{display:block;height:1px;background:currentColor;opacity:.25}
+
+  .nav-safe{padding-bottom:var(--nav-safe-bottom)}
+  [data-anim]{opacity:0;transform:translateY(12px)}
+  .is-active [data-anim]{animation:eFade .48s var(--ease) forwards;animation-delay:calc(var(--i,0) * 70ms)}
+  @keyframes eFade{to{opacity:1;transform:none}}
+
+  #nav{position:fixed;left:50%;bottom:2vh;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center}
+  #nav button{width:10px;height:10px;border:0;background:rgba(16,16,16,.25);padding:0;cursor:pointer}
+  #nav button.active{width:28px;background:var(--accent)}
+  body.dark-bg #nav button{background:rgba(255,255,255,.32)}
+  body.dark-bg #nav button.active{background:var(--success)}
+  #counter{position:fixed;right:2.2vw;bottom:1.8vh;z-index:31;font-family:var(--mono);font-size:14px;color:var(--muted)}
+  #overview{position:fixed;inset:0;background:rgba(16,16,16,.92);z-index:80;display:none;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:42px;overflow:auto}
+  #overview.open{display:grid}
+  .ov-card{height:130px;background:var(--paper);color:var(--ink);border:2px solid transparent;padding:16px;text-align:left;font-family:var(--sans);cursor:pointer}
+  .ov-card.active{border-color:var(--accent)}
+  .ov-card .ov-num{font-family:var(--mono);font-weight:800;color:var(--accent);margin-bottom:10px}
+  .ov-card .ov-title{font-weight:800;font-size:18px;line-height:1.25}
+
+  @media (max-aspect-ratio:4/3){
+    .e-title-xl{font-size:min(7vw,8vh)}
+    .e-hero{font-size:min(9vw,11vh)}
+    .e-three,.e-data-grid,.e-toc-list{grid-template-columns:1fr}
+    .e-four,.e-six,.e-case-grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<main id="deck">
+
+<!-- P1: Cover -->
+<section class="slide accent" data-layout="ENT-COVER" data-slide-type="cover" data-text-density="low" data-title="WisCode 技术亮点汇报" data-route="slide_type=cover;item_count=1;text_density=low;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome"><div class="left"><span>WISCODE CLIENT</span></div><div class="right">CONFIDENTIAL</div></header>
+    <div class="e-grid-12">
+      <div class="span-8 e-stack" style="align-self:center">
+        <div class="e-kicker" data-anim>TECHNICAL BRIEF / 2026</div>
+        <h1 class="e-hero" data-anim style="--i:1">WisCode 客户端核心技术亮点</h1>
+        <p class="e-lead" data-anim style="--i:2">双轨更新引擎、CodeGraph 符号图谱与 CDP-MCP 融合架构深度解析。</p>
+      </div>
+      <div class="span-4 e-ink-panel" data-anim style="--i:3;align-self:end">
+        <div class="e-visual-anchor left"><img class="e-3d-icon s-160" src="images/icons/3d/智能体.png" alt="" data-visual-resource="3d" data-visual-id="智能体" data-visual-group="cover-anchor" data-image-slot="ent-icon-3d-160"></div>
+        <div class="e-meta">PRESENTER</div>
+        <h2 class="e-title-md">WisCode Architecture Team</h2>
+      </div>
+    </div>
+    <footer class="e-foot"><span>WISCODE SYSTEM</span><strong>01</strong></footer>
+  </div>
+</section>
+
+<!-- P2: TOC -->
+<section class="slide" data-layout="ENT-TOC-COMPACT" data-slide-type="toc" data-text-density="low" data-title="技术总览" data-route="slide_type=toc;item_count=4;text_density=low;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome"><div class="left"><span>TECHNICAL AGENDA</span><span class="e-tag">OVERVIEW</span></div><div class="right">MODULE 01 / 04</div></header>
+    <div class="e-frame">
+      <div class="e-row"><h2 class="e-title-xl">核心亮点总览</h2><span class="e-tag line">ARCH MAP</span></div>
+      <div class="e-four" style="gap:1.8vh 2vw">
+        <article class="e-toc-card active" data-fit="item" style="min-height:0;padding:1.6vh 2vw;gap:.8vh"><div class="e-visual-anchor left"><img class="e-3d-icon s-48" src="images/icons/3d/产品更新.png" alt="" data-visual-resource="3d" data-visual-id="产品更新" data-visual-group="toc-anchors" data-image-slot="ent-icon-3d-48"></div><div class="num">01</div><h3>自研双轨更新架构</h3><p class="e-body-sm">Track A 运行时热更新与 Track B 客户端自更新平滑联动。</p></article>
+        <article class="e-toc-card" data-fit="item" style="min-height:0;padding:1.6vh 2vw;gap:.8vh"><div class="e-visual-anchor left"><img class="e-3d-icon s-48" src="images/icons/3d/大模型.png" alt="" data-visual-resource="3d" data-visual-id="大模型" data-visual-group="toc-anchors" data-image-slot="ent-icon-3d-48"></div><div class="num">02</div><h3>内存级 CodeGraph 引擎</h3><p class="e-body-sm">Tree-sitter 全量解析，构建亚毫秒级 AST 符号知识图谱。</p></article>
+        <article class="e-toc-card" data-fit="item" style="min-height:0;padding:1.6vh 2vw;gap:.8vh"><div class="e-visual-anchor left"><img class="e-3d-icon s-48" src="images/icons/3d/服务器.png" alt="" data-visual-resource="3d" data-visual-id="服务器" data-visual-group="toc-anchors" data-image-slot="ent-icon-3d-48"></div><div class="num">03</div><h3>高内聚本地化服务</h3><p class="e-body-sm">内嵌 Express 配合 Native better-sqlite3，零跨域高性能。</p></article>
+        <article class="e-toc-card" data-fit="item" style="min-height:0;padding:1.6vh 2vw;gap:.8vh"><div class="e-visual-anchor left"><img class="e-3d-icon s-48" src="images/icons/3d/工作流MCP.png" alt="" data-visual-resource="3d" data-visual-id="工作流MCP" data-visual-group="toc-anchors" data-image-slot="ent-icon-3d-48"></div><div class="num">04</div><h3>CDP-MCP 融合调试</h3><p class="e-body-sm">双协议级联动，赋能 Agent 获得客户端底层深度调试和操控力。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>WISCODE SYSTEM</span><strong>02</strong></footer>
+  </div>
+</section>
+
+<!-- P3: Highlight 1 -->
+<section class="slide" data-layout="ENT-COMPARE" data-slide-type="comparison" data-text-density="medium" data-title="双轨更新架构" data-route="slide_type=comparison;item_count=2;text_density=medium;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome"><div class="left"><span>SMART UPDATE</span><span class="e-tag">ENGINE</span></div><div class="right">MODULE 02 / 04</div></header>
+    <div class="e-frame">
+      <div class="e-stack">
+        <div class="e-kicker">HIGHLIGHT 01</div>
+        <h2 class="e-title-lg">自研双轨平滑更新引擎</h2>
+        <p class="e-body">通过将“轻量配置”与“重量主包”解耦，实现业务秒级变现与主程序平滑升级。</p>
+      </div>
+      <div class="e-compare">
+        <article class="e-block"><div class="num">A</div><div class="e-row"><span class="e-icon-badge line"><svg class="e-lucide e-lucide-24" data-visual-resource="lucide" data-icon="download" data-visual-group="compare-track" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" /></svg></span><h3>Track A: 运行时热更新</h3></div><p class="e-body-sm">针对模型元数据、Prompt 模板、公告与开关等轻量配置。无需升级主包，通过拉取 manifest 协议包进行 SHA256 校验。运行中静默加载、立即生效，发生异常自动回滚至上版缓存，绝对安全。</p></article>
+        <div class="e-vrule"></div>
+        <article class="e-block ink"><div class="num">B</div><div class="e-row"><span class="e-icon-badge line"><svg class="e-lucide e-lucide-24" data-visual-resource="lucide" data-icon="shield-check" data-visual-group="compare-track" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></svg></span><h3>Track B: 客户端自身更新</h3></div><p class="e-body-sm">针对主进程、渲染进程、内嵌服务端及 native 模块。接入 electron-updater 与公司高速 CDN，利用 .blockmap 做分块差分更新，在 preload 安全桥中提供 IPC 下载状态机，并在重启时调用 quitAndInstall() 平滑替换。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>WISCODE SYSTEM</span><strong>03</strong></footer>
+  </div>
+</section>
+
+<!-- P4: Highlight 2 -->
+<section class="slide" data-layout="ENT-CONTENT-3" data-slide-type="content" data-text-density="medium" data-title="CodeGraph 符号图谱" data-route="slide_type=content;item_count=3;text_density=medium;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome"><div class="left"><span>AST KNOWLEDGE</span><span class="e-tag">ENGINE</span></div><div class="right">MODULE 03 / 04</div></header>
+    <div class="e-frame">
+      <div class="e-stack">
+        <div class="e-kicker">HIGHLIGHT 02</div>
+        <h2 class="e-title-lg">CodeGraph 内存级符号知识图谱</h2>
+        <p class="e-body">基于 Tree-sitter 全量解析，在内存中构建 AST 级别的引用拓扑图，提供远快于 Grep 的符号溯源能力。</p>
+      </div>
+      <div class="e-three">
+        <article class="e-block"><div class="num">01</div><div class="e-row"><span class="e-icon-badge line"><svg class="e-lucide e-lucide-24" data-visual-resource="lucide" data-icon="search" data-visual-group="codegraph-cards" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg></span><h3>极速符号溯源</h3></div><p>实现亚毫秒级的符号调用（Callers）与被调用（Callees）链追溯，直接返回签名与结构，无需重复读盘或耗时的全盘匹配。</p></article>
+        <article class="e-block ink"><div class="num">02</div><div class="e-row"><span class="e-icon-badge line"><svg class="e-lucide e-lucide-24" data-visual-resource="lucide" data-icon="network" data-visual-group="codegraph-cards" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" /></svg></span><h3>跨框架动态拓扑</h3></div><p>完美支持跨 React/JSX 动态绑定跳转。支持 trace 追溯流向，分析跨文件及 callback 的动态跳跃路径，生成完整关联图。</p></article>
+        <article class="e-block"><div class="num">03</div><div class="e-row"><span class="e-icon-badge line"><svg class="e-lucide e-lucide-24" data-visual-resource="lucide" data-icon="route" data-visual-group="codegraph-cards" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="19" r="3" />
+  <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+  <circle cx="18" cy="5" r="3" /></svg></span><h3>智能影响面分析</h3></div><p>提供 Impact 预测分析，当用户计划修改某一核心符号时，自动罗列可能引发的破坏范围与重构边界，最大程度收敛变动风险。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>WISCODE SYSTEM</span><strong>04</strong></footer>
+  </div>
+</section>
+
+<!-- P5: Highlight 3 -->
+<section class="slide" data-layout="ENT-CONTENT-3" data-slide-type="content" data-text-density="medium" data-title="本地高内聚服务" data-route="slide_type=content;item_count=3;text_density=medium;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome"><div class="left"><span>COHESIVE DECK SERVICES</span><span class="e-tag">SERVICES</span></div><div class="right">MODULE 04 / 04</div></header>
+    <div class="e-frame">
+      <div class="e-stack">
+        <div class="e-kicker">HIGHLIGHT 03</div>
+        <h2 class="e-title-lg">内嵌 Express 服务端 + better-sqlite3 存储</h2>
+        <p class="e-body">客户端采用高内聚、高隔离的桌面服务化架构，消除跨域痛点，极大提升 IO 和数据存取吞吐性能。</p>
+      </div>
+      <div class="e-three">
+        <article class="e-block"><div class="num">01</div><div class="e-row"><span class="e-icon-badge line"><svg class="e-lucide e-lucide-24" data-visual-resource="lucide" data-icon="server" data-visual-group="local-services" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" /></svg></span><h3>主进程 Fork 本地服务端</h3></div><p>Electron 主进程运行中 fork 内嵌的 Node-Express 本地服务，渲染进程通过 preload 安全桥获取端口并与其极速通信，彻底告别浏览器跨域限制。</p></article>
+        <article class="e-block"><div class="num">02</div><div class="e-row"><span class="e-icon-badge line"><svg class="e-lucide e-lucide-24" data-visual-resource="lucide" data-icon="database" data-visual-group="local-services" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+  <path d="M3 12A9 3 0 0 0 21 12" /></svg></span><h3>Native SQLite3 极致存储</h3></div><p>深度集成 C++ 原生 better-sqlite3 引擎。存储多会话数据、扫描状态与应用级配置，支持极速、低损耗的本地事务与持久化层。</p></article>
+        <article class="e-block ink"><div class="num">03</div><div class="e-row"><span class="e-icon-badge line"><svg class="e-lucide e-lucide-24" data-visual-resource="lucide" data-icon="lock" data-visual-group="local-services" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span><h3>本地 IO 防冲突守护</h3></div><p>通过内置文件防抖监控与锁机制，确保并发编译产物生成、日志同步和数据库并发写入时，多进程间无损无死锁协同。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>WISCODE SYSTEM</span><strong>05</strong></footer>
+  </div>
+</section>
+
+<!-- P6: Highlight 4 -->
+<section class="slide" data-layout="ENT-CONTENT-1" data-slide-type="content" data-text-density="medium" data-title="CDP-MCP 融合调试" data-route="slide_type=content;item_count=1;text_density=medium;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome"><div class="left"><span>PROTOCOL AGENT</span><span class="e-tag">DEBUG</span></div><div class="right">MODULE 04 / 04</div></header>
+    <div class="e-frame" style="justify-content:center">
+      <div class="e-stack">
+        <div class="e-kicker">HIGHLIGHT 04</div>
+        <h2 class="e-title-lg">CDP-MCP 融合调试协议：赋能 Agent 控制级</h2>
+        <p class="e-lead">智校客户端实现了 `electron-cdp-mcp.mjs`。通过将 <strong>Chrome DevTools Protocol (CDP)</strong> 与 <strong>Model Context Protocol (MCP)</strong> 双向咬合，使 AI Agent 具有侵入式的实时操控、日志监视与客户端控制特权。</p>
+      </div>
+      <div class="e-accent-panel" style="margin-top:4vh">
+        <div class="e-row" style="align-items:flex-start"><div class="e-visual-anchor left"><img class="e-3d-icon s-96" src="images/icons/3d/工作流MCP.png" alt="" data-visual-resource="3d" data-visual-id="工作流MCP" data-visual-group="debug-anchor" data-image-slot="ent-icon-3d-96"></div><div><strong>架构意义</strong> / 打通了“Agent 的纯文本对话”与“客户端容器内的实时 DOM、堆栈及网络调试”之间的壁垒，真正实现了一切进程级黑盒操纵的底层自动化。</div></div>
+      </div>
+    </div>
+    <footer class="e-foot"><span>WISCODE SYSTEM</span><strong>06</strong></footer>
+  </div>
+</section>
+
+<!-- P7: Process -->
+<section class="slide" data-layout="ENT-PROCESS" data-slide-type="process" data-text-density="medium" data-title="技术里程碑与排期" data-route="slide_type=process;item_count=6;text_density=medium;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome"><div class="left"><span>MILESTONE & ROADMAP</span><span class="e-tag">SCHEDULE</span></div><div class="right">MODULE 04 / 04</div></header>
+    <div class="e-split">
+      <div class="e-stack">
+        <div class="e-kicker">MILESTONES</div>
+        <h2 class="e-title-lg">双轨更新与交付排期</h2>
+        <p class="e-body">从协议制定到端到端自动化校验与分发上线，双轨更新稳步按 6 大里程碑高效推进：</p>
+      </div>
+      <div class="e-process">
+        <article class="e-step"><div class="num">01</div><div><div class="e-row"><span class="e-icon-badge line"><svg class="e-lucide e-lucide-24" data-visual-resource="lucide" data-icon="target" data-visual-group="roadmap-steps" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" />
+  <circle cx="12" cy="12" r="6" />
+  <circle cx="12" cy="12" r="2" /></svg></span><h3>M1-M2: 双轨边界与运行时热更</h3></div><p class="e-body-sm">定义 Track A Manifest 协议，打通配置拉取、安全 SHA256 检验与本地回滚兜底。</p></div></article>
+        <article class="e-step active"><div class="num">02</div><div><div class="e-row"><span class="e-icon-badge line"><svg class="e-lucide e-lucide-24" data-visual-resource="lucide" data-icon="download" data-visual-group="roadmap-steps" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" /></svg></span><h3>M3-M4: 客户端自更与体验升级</h3></div><p class="e-body-sm">集成 electron-updater 接通 CDN Feed，并重构 VersionUpgrade 弹窗展示分块进度。</p></div></article>
+        <article class="e-step"><div class="num">03</div><div><div class="e-row"><span class="e-icon-badge line"><svg class="e-lucide e-lucide-24" data-visual-resource="lucide" data-icon="circle-check" data-visual-group="roadmap-steps" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" />
+  <path d="m9 12 2 2 4-4" /></svg></span><h3>M5-M6: 自动 CI/CD 分发与真实验收</h3></div><p class="e-body-sm">编写发布脚本，自动分发 manifests 和安装包到企业 CDN 生产级渠道，打通公证与灰度。</p></div></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>WISCODE SYSTEM</span><strong>07</strong></footer>
+  </div>
+</section>
+
+<!-- P8: Closing -->
+<section class="slide dark" data-layout="ENT-CLOSING" data-slide-type="closing" data-text-density="low" data-title="汇报结束" data-route="slide_type=closing;item_count=1;text_density=low;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome"><div class="left"><span>WISCODE CLIENT</span></div><div class="right">END</div></header>
+    <div class="e-grid-12" style="height:100%">
+      <div class="span-8 e-stack" style="align-self:center">
+        <div class="e-kicker">WISCODE AGENT SYSTEM</div>
+        <h1 class="e-hero">做最懂研发的 AI 编程助手</h1>
+        <p class="e-lead">智校技术团队：致力于用极高内聚的桌面工程，重构未来的下一代编程 IDE 交互体验。</p>
+      </div>
+      <div class="span-4 e-accent-panel" style="align-self:end;margin-bottom:4vh">
+        <div class="e-visual-anchor left"><img class="e-3d-icon s-128" src="images/icons/3d/奖杯.png" alt="" data-visual-resource="3d" data-visual-id="奖杯" data-visual-group="closing-anchor" data-image-slot="ent-icon-3d-128"></div>
+        <div class="e-meta">THANKS / Q&A</div>
+        <h2 class="e-title-md">重构人机协同编程新时代</h2>
+      </div>
+    </div>
+    <footer class="e-foot"><span>WISCODE</span><strong>08</strong></footer>
+  </div>
+</section>
+
+</main>
+<nav id="nav" aria-label="Slide navigation"></nav>
+<div id="counter" aria-live="polite"></div>
+<div id="overview" aria-label="Slide overview"></div>
+<script>
+(function(){
+  const deck = document.getElementById('deck');
+  const slides = [...document.querySelectorAll('.slide')];
+  const nav = document.getElementById('nav');
+  const counter = document.getElementById('counter');
+  const overview = document.getElementById('overview');
+  let idx = 0;
+  let wheelLock = false;
+  let touchX = 0;
+
+  slides.forEach((slide, i)=>{
+    slide.dataset.index = String(i);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `Go to slide ${i + 1}`);
+    b.addEventListener('click', ()=>go(i));
+    nav.appendChild(b);
+
+    const c = document.createElement('button');
+    c.type = 'button';
+    c.className = 'ov-card';
+    c.innerHTML = `<div class="ov-num">${String(i + 1).padStart(2,'0')}</div><div class="ov-title">${slide.dataset.title || slide.dataset.layout || 'Untitled slide'}</div>`;
+    c.addEventListener('click', ()=>{ overview.classList.remove('open'); go(i); });
+    overview.appendChild(c);
+  });
+
+  function updateTheme(slide){
+    document.body.classList.toggle('dark-bg', slide.classList.contains('dark') || slide.classList.contains('accent'));
+  }
+
+  function go(next){
+    idx = Math.max(0, Math.min(slides.length - 1, next));
+    deck.style.transform = `translateX(${-idx * 100}vw)`;
+    slides.forEach((s,i)=>s.classList.toggle('is-active', i === idx));
+    [...nav.children].forEach((b,i)=>b.classList.toggle('active', i === idx));
+    [...overview.children].forEach((b,i)=>b.classList.toggle('active', i === idx));
+    counter.textContent = slides.length ? `${String(idx + 1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}` : '00 / 00';
+    updateTheme(slides[idx] || document.body);
+  }
+
+  window.addEventListener('keydown', e=>{
+    if(e.key === 'Escape'){ overview.classList.toggle('open'); return; }
+    if(overview.classList.contains('open') && (e.key === 'Enter' || e.key === ' ')){ overview.classList.remove('open'); return; }
+    if(['ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); go(idx + 1); }
+    if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); go(idx - 1); }
+    if(e.key === 'Home'){ e.preventDefault(); go(0); }
+    if(e.key === 'End'){ e.preventDefault(); go(slides.length - 1); }
+  });
+
+  window.addEventListener('wheel', e=>{
+    if(wheelLock || Math.abs(e.deltaX) + Math.abs(e.deltaY) < 20) return;
+    wheelLock = true;
+    go(idx + (e.deltaY > 0 || e.deltaX > 0 ? 1 : -1));
+    setTimeout(()=>wheelLock = false, 720);
+  }, {passive:true});
+
+  window.addEventListener('touchstart', e=>{ touchX = e.touches[0]?.clientX || 0; }, {passive:true});
+  window.addEventListener('touchend', e=>{
+    const end = e.changedTouches[0]?.clientX || touchX;
+    const d = end - touchX;
+    if(Math.abs(d) > 48) go(idx + (d < 0 ? 1 : -1));
+  }, {passive:true});
+
+  go(0);
+})();
+</script>
+</body>
+</html>

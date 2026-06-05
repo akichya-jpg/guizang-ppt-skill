@@ -1,0 +1,1600 @@
+{
+  "version": 1,
+  "library": "3d-icons",
+  "defaultStyle": "soft-3d-blue-green",
+  "notes": "Descriptions, tags, and scenes were rewritten after manually inspecting each icon image one by one.",
+  "items": [
+    {
+      "id": "标签",
+      "name": "标签",
+      "fileName": "标签.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a930166f0eb420968e577.png",
+      "category": "数据治理",
+      "description": "穿孔吊牌 3D 图标，适合标签体系、分类标记和筛选入口位。",
+      "tags": [
+        "吊牌",
+        "标签",
+        "分类",
+        "筛选",
+        "3D"
+      ],
+      "scenes": [
+        "标签体系",
+        "分类标记",
+        "筛选入口位"
+      ],
+      "localPath": "3d-icons/标签.png"
+    },
+    {
+      "id": "财务系统",
+      "name": "财务系统",
+      "fileName": "财务系统.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a930151cbe4f612ba01cb.png",
+      "category": "运营与管理",
+      "description": "显示器、计算器和金币组合的 3D 图标，适合财务总览、核算模块和经营数据卡。",
+      "tags": [
+        "财务",
+        "计算",
+        "金币",
+        "经营",
+        "3D"
+      ],
+      "scenes": [
+        "财务总览",
+        "核算模块",
+        "经营数据卡"
+      ],
+      "localPath": "3d-icons/财务系统.png"
+    },
+    {
+      "id": "插件",
+      "name": "插件",
+      "fileName": "插件.png",
+      "original": "https://p3.ssl.qhimg.com/t110b9a9301293ed13b368e71a0.png",
+      "category": "AI能力",
+      "description": "拼图块造型的 3D 图标，适合扩展能力、插件入口和功能安装位。",
+      "tags": [
+        "插件",
+        "扩展",
+        "安装",
+        "AI",
+        "3D"
+      ],
+      "scenes": [
+        "扩展能力",
+        "插件入口",
+        "功能安装位"
+      ],
+      "localPath": "3d-icons/插件.png"
+    },
+    {
+      "id": "产品更新",
+      "name": "产品更新",
+      "fileName": "产品更新.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a93016306f5a56b6a2b36.png",
+      "category": "运营与管理",
+      "description": "层叠卡片与旋转升级箭头组合的 3D 图标，适合版本更新、发布动态和升级提示卡。",
+      "tags": [
+        "卡片",
+        "升级",
+        "更新",
+        "管理",
+        "3D"
+      ],
+      "scenes": [
+        "版本更新",
+        "发布动态",
+        "升级提示卡"
+      ],
+      "localPath": "3d-icons/产品更新.png"
+    },
+    {
+      "id": "打印机",
+      "name": "打印机",
+      "fileName": "打印机.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a930122e5d5f49336e484.png",
+      "category": "设备与网络",
+      "description": "出纸中的打印机 3D 图标，适合打印功能、设备入口和输出说明区。",
+      "tags": [
+        "打印机",
+        "打印",
+        "设备",
+        "输出",
+        "3D"
+      ],
+      "scenes": [
+        "打印功能",
+        "设备入口",
+        "输出说明区"
+      ],
+      "localPath": "3d-icons/打印机.png"
+    },
+    {
+      "id": "大模型",
+      "name": "大模型",
+      "fileName": "大模型.png",
+      "original": "https://p3.ssl.qhimg.com/t110b9a9301b0a521eca4ec6f14.png",
+      "category": "AI能力",
+      "description": "由多色立方块聚合而成的 3D 图标，适合模型结构示意、模块总览和能力拼图区。",
+      "tags": [
+        "立方体",
+        "结构",
+        "模型",
+        "AI",
+        "3D"
+      ],
+      "scenes": [
+        "结构示意",
+        "模块总览",
+        "能力拼图区"
+      ],
+      "localPath": "3d-icons/大模型.png"
+    },
+    {
+      "id": "电脑",
+      "name": "电脑",
+      "fileName": "电脑.png",
+      "original": "https://p4.ssl.qhimg.com/t110b9a9301eb6373b2988503a8.png",
+      "category": "设备与网络",
+      "description": "简洁显示器 3D 图标，适合终端展示、屏幕占位和桌面设备模块。",
+      "tags": [
+        "显示器",
+        "终端",
+        "屏幕占位",
+        "电脑",
+        "3D"
+      ],
+      "scenes": [
+        "终端展示",
+        "屏幕占位",
+        "桌面设备模块"
+      ],
+      "localPath": "3d-icons/电脑.png"
+    },
+    {
+      "id": "迭代升级",
+      "name": "迭代升级",
+      "fileName": "迭代升级.png",
+      "original": "https://p4.ssl.qhimg.com/t110b9a93019bd1bf7da2df3537.png",
+      "category": "运营与管理",
+      "description": "立方块阵列与向上箭头组合的 3D 图标，适合升级路径、版本演进和能力增长说明。",
+      "tags": [
+        "立方体",
+        "向上箭头",
+        "路径",
+        "版本演进",
+        "3D"
+      ],
+      "scenes": [
+        "升级路径",
+        "版本演进",
+        "能力增长说明"
+      ],
+      "localPath": "3d-icons/迭代升级.png"
+    },
+    {
+      "id": "订阅服务",
+      "name": "订阅服务",
+      "fileName": "订阅服务.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a93010dc4eaf243edcad3.png",
+      "category": "运营与管理",
+      "description": "带立体星标的书签式 3D 图标，适合订阅入口、权益说明和收藏服务卡。",
+      "tags": [
+        "书签",
+        "星标",
+        "订阅",
+        "权益",
+        "3D"
+      ],
+      "scenes": [
+        "订阅入口",
+        "权益说明",
+        "收藏服务卡"
+      ],
+      "localPath": "3d-icons/订阅服务.png"
+    },
+    {
+      "id": "服务器",
+      "name": "服务器",
+      "fileName": "服务器.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a9301591da403cbaa44c9.png",
+      "category": "设备与网络",
+      "description": "三层堆叠的服务器盒体 3D 图标，适合基础设施、资源节点和服务架构模块。",
+      "tags": [
+        "服务器",
+        "资源",
+        "计算",
+        "管理",
+        "3D"
+      ],
+      "scenes": [
+        "基础设施",
+        "资源节点",
+        "服务架构模块"
+      ],
+      "localPath": "3d-icons/服务器.png"
+    },
+    {
+      "id": "个人信息",
+      "name": "个人信息",
+      "fileName": "个人信息.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a930129417347d39717ca.png",
+      "category": "用户与沟通",
+      "description": "带人物轮廓的证件板式 3D 图标，适合个人资料卡、成员详情和身份信息区。",
+      "tags": [
+        "证件",
+        "人物",
+        "资料",
+        "身份",
+        "3D"
+      ],
+      "scenes": [
+        "个人资料卡",
+        "成员详情",
+        "身份信息区"
+      ],
+      "localPath": "3d-icons/个人信息.png"
+    },
+    {
+      "id": "工单",
+      "name": "工单",
+      "fileName": "工单.png",
+      "original": "https://p3.ssl.qhimg.com/t110b9a930129cb3cc0ab6943a5.png",
+      "category": "办公协同",
+      "description": "带三行文本的夹板式 3D 图标，适合工单列表、处理流程和记录入口位。",
+      "tags": [
+        "工单",
+        "清单",
+        "处理",
+        "流程",
+        "3D"
+      ],
+      "scenes": [
+        "工单列表",
+        "处理流程",
+        "记录入口位"
+      ],
+      "localPath": "3d-icons/工单.png"
+    },
+    {
+      "id": "工作流MCP",
+      "name": "工作流MCP",
+      "fileName": "工作流MCP.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a9301e29612c835753803.png",
+      "category": "AI能力",
+      "description": "带连线路径与节点块的方形面板 3D 图标，适合流程编排、节点流转和自动化入口。",
+      "tags": [
+        "流程",
+        "编排",
+        "自动化",
+        "工作流",
+        "3D"
+      ],
+      "scenes": [
+        "流程编排",
+        "节点流转",
+        "自动化入口"
+      ],
+      "localPath": "3d-icons/工作流MCP.png"
+    },
+    {
+      "id": "轨迹",
+      "name": "轨迹",
+      "fileName": "轨迹.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a930190d9f912303db9bb.png",
+      "category": "数据治理",
+      "description": "带路径折线和定位点的面板式 3D 图标，适合轨迹回放、路径分析和位置记录区。",
+      "tags": [
+        "路径",
+        "数据",
+        "入口",
+        "3D"
+      ],
+      "scenes": [
+        "轨迹回放",
+        "路径分析",
+        "位置记录区"
+      ],
+      "localPath": "3d-icons/轨迹.png"
+    },
+    {
+      "id": "技术支持与咨询",
+      "name": "技术支持与咨询",
+      "fileName": "技术支持与咨询.png",
+      "original": "https://p5.ssl.qhimg.com/t110b9a93013b95f8c2ba367ea7.png",
+      "category": "办公协同",
+      "description": "耳机麦克风 3D 图标，适合客服支持、咨询入口和帮助中心模块。",
+      "tags": [
+        "耳机",
+        "支持",
+        "咨询",
+        "帮助",
+        "3D"
+      ],
+      "scenes": [
+        "客服支持",
+        "咨询入口",
+        "帮助中心模块"
+      ],
+      "localPath": "3d-icons/技术支持与咨询.png"
+    },
+    {
+      "id": "奖杯",
+      "name": "奖杯",
+      "fileName": "奖杯.png",
+      "original": "https://p5.ssl.qhimg.com/t110b9a930128b3f6876b309ff3.png",
+      "category": "运营与管理",
+      "description": "杯状奖杯 3D 图标，适合荣誉展示、成绩卡片和获奖说明区。",
+      "tags": [
+        "成就",
+        "成绩卡片",
+        "管理",
+        "入口",
+        "3D"
+      ],
+      "scenes": [
+        "荣誉展示",
+        "成绩卡片",
+        "获奖说明区"
+      ],
+      "localPath": "3d-icons/奖杯.png"
+    },
+    {
+      "id": "奖牌",
+      "name": "奖牌",
+      "fileName": "奖牌.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a9301fe8246b121493ab1.png",
+      "category": "运营与管理",
+      "description": "带星形勋章的挂带 3D 图标，适合认证结果、成就展示和等级标识位。",
+      "tags": [
+        "勋章",
+        "星形",
+        "成就",
+        "等级标识",
+        "3D"
+      ],
+      "scenes": [
+        "认证结果",
+        "成就展示",
+        "等级标识位"
+      ],
+      "localPath": "3d-icons/奖牌.png"
+    },
+    {
+      "id": "金字塔模型",
+      "name": "金字塔模型",
+      "fileName": "金字塔模型.png",
+      "original": "https://p4.ssl.qhimg.com/t110b9a930157392d9b00603b84.png",
+      "category": "AI能力",
+      "description": "线框包裹的三层金字塔 3D 图标，适合分层结构、模型示意和框架说明区。",
+      "tags": [
+        "线框",
+        "金字塔",
+        "结构",
+        "AI",
+        "3D"
+      ],
+      "scenes": [
+        "分层结构",
+        "模型示意",
+        "框架说明区"
+      ],
+      "localPath": "3d-icons/金字塔模型.png"
+    },
+    {
+      "id": "链接",
+      "name": "链接",
+      "fileName": "链接.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a9301b086fec3b2b1af9a.png",
+      "category": "设备与网络",
+      "description": "三段互锁框体组成的 3D 图标，适合关联关系、跳转连接和资源链接模块。",
+      "tags": [
+        "连接",
+        "资源链接",
+        "链接",
+        "设备",
+        "3D"
+      ],
+      "scenes": [
+        "关联关系",
+        "跳转连接",
+        "资源链接模块"
+      ],
+      "localPath": "3d-icons/链接.png"
+    },
+    {
+      "id": "路由",
+      "name": "路由",
+      "fileName": "路由.png",
+      "original": "https://p1.ssl.qhimg.com/t110b9a9301f749376e57b38fb4.png",
+      "category": "设备与网络",
+      "description": "双天线路由设备 3D 图标，适合网络设备、连接入口和路由说明模块。",
+      "tags": [
+        "路由",
+        "网络",
+        "连接",
+        "设备",
+        "3D"
+      ],
+      "scenes": [
+        "网络设备",
+        "连接入口",
+        "路由说明模块"
+      ],
+      "localPath": "3d-icons/路由.png"
+    },
+    {
+      "id": "媒体",
+      "name": "媒体",
+      "fileName": "媒体.png",
+      "original": "https://p4.ssl.qhimg.com/t110b9a9301972fc71f5ad73acb.png",
+      "category": "用户与沟通",
+      "description": "带播放标识与镜头结构的卡片式 3D 图标，适合媒体内容、视频封面和素材入口。",
+      "tags": [
+        "媒体",
+        "用户",
+        "入口",
+        "3D"
+      ],
+      "scenes": [
+        "媒体内容",
+        "视频封面",
+        "素材入口"
+      ],
+      "localPath": "3d-icons/媒体.png"
+    },
+    {
+      "id": "敏感数据",
+      "name": "敏感数据",
+      "fileName": "敏感数据.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a93013e3566dca87a19d2.png",
+      "category": "安全防护",
+      "description": "带折线面板和警示盾牌组合的 3D 图标，适合风险提示、异常监测和数据防护模块。",
+      "tags": [
+        "折线面板",
+        "盾牌",
+        "安全",
+        "监控",
+        "3D"
+      ],
+      "scenes": [
+        "风险提示",
+        "异常监测",
+        "数据防护模块"
+      ],
+      "localPath": "3d-icons/敏感数据.png"
+    },
+    {
+      "id": "模糊文件挖掘",
+      "name": "模糊文件挖掘",
+      "fileName": "模糊文件挖掘.png",
+      "original": "https://p5.ssl.qhimg.com/t110b9a93014b24ab299a7480a4.png",
+      "category": "安全防护",
+      "description": "文件托盘与探测装置组合的 3D 图标，适合资料扫描、线索挖掘和内容筛查模块。",
+      "tags": [
+        "文件",
+        "探测装置",
+        "线索挖掘",
+        "内容筛查",
+        "3D"
+      ],
+      "scenes": [
+        "资料扫描",
+        "线索挖掘",
+        "内容筛查模块"
+      ],
+      "localPath": "3d-icons/模糊文件挖掘.png"
+    },
+    {
+      "id": "模型接入",
+      "name": "模型接入",
+      "fileName": "模型接入.png",
+      "original": "https://p4.ssl.qhimg.com/t110b9a930192005388d708867d.png",
+      "category": "AI能力",
+      "description": "中心立方体与四个连接球体组合的 3D 图标，适合接入结构图、连接关系和平台对接说明。",
+      "tags": [
+        "结构",
+        "连接",
+        "平台对接",
+        "AI",
+        "3D"
+      ],
+      "scenes": [
+        "接入结构图",
+        "连接关系",
+        "平台对接说明"
+      ],
+      "localPath": "3d-icons/模型接入.png"
+    },
+    {
+      "id": "配置",
+      "name": "配置",
+      "fileName": "配置.png",
+      "original": "https://p1.ssl.qhimg.com/t110b9a93013a1c39844fb5bb86.png",
+      "category": "运营与管理",
+      "description": "三组立柱与滑块组合的 3D 图标，适合参数调节、系统设置和配置面板入口。",
+      "tags": [
+        "立柱",
+        "配置",
+        "设置",
+        "参数",
+        "3D"
+      ],
+      "scenes": [
+        "参数调节",
+        "系统设置",
+        "配置面板入口"
+      ],
+      "localPath": "3d-icons/配置.png"
+    },
+    {
+      "id": "评论",
+      "name": "评论",
+      "fileName": "评论.png",
+      "original": "https://p3.ssl.qhimg.com/t110b9a93019eb721308c0a520b.png",
+      "category": "用户与沟通",
+      "description": "带三个圆点的评论气泡 3D 图标，适合评论区入口、讨论回复和内容互动模块。",
+      "tags": [
+        "气泡",
+        "评论",
+        "回复",
+        "互动",
+        "3D"
+      ],
+      "scenes": [
+        "评论区入口",
+        "讨论回复",
+        "内容互动模块"
+      ],
+      "localPath": "3d-icons/评论.png"
+    },
+    {
+      "id": "企业邮件安全防护",
+      "name": "企业邮件安全防护",
+      "fileName": "企业邮件安全防护.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a9301709399b6ffae90d8.png",
+      "category": "安全防护",
+      "description": "带勾选盾牌的信封 3D 图标，适合邮件防护、企业安全说明和风险拦截提示。",
+      "tags": [
+        "信封",
+        "邮件",
+        "盾牌",
+        "安全",
+        "3D"
+      ],
+      "scenes": [
+        "邮件防护",
+        "企业安全说明",
+        "风险拦截提示"
+      ],
+      "localPath": "3d-icons/企业邮件安全防护.png"
+    },
+    {
+      "id": "签到",
+      "name": "签到",
+      "fileName": "签到.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a9301c8092acc86276021.png",
+      "category": "办公协同",
+      "description": "带勾选标记的翻页卡片 3D 图标，适合签到入口、日期确认和打卡模块。",
+      "tags": [
+        "清单",
+        "勾选标记",
+        "签到",
+        "办公",
+        "3D"
+      ],
+      "scenes": [
+        "签到入口",
+        "日期确认",
+        "打卡模块"
+      ],
+      "localPath": "3d-icons/签到.png"
+    },
+    {
+      "id": "签名",
+      "name": "签名",
+      "fileName": "签名.png",
+      "original": "https://p3.ssl.qhimg.com/t110b9a93017802e8572bb04888.png",
+      "category": "办公协同",
+      "description": "带手写线条和笔的文档卡片 3D 图标，适合签署动作、电子签名和确认流程节点。",
+      "tags": [
+        "手写线条",
+        "签字笔",
+        "签名",
+        "流程",
+        "3D"
+      ],
+      "scenes": [
+        "签署动作",
+        "电子签名",
+        "确认流程节点"
+      ],
+      "localPath": "3d-icons/签名.png"
+    },
+    {
+      "id": "强力扫描",
+      "name": "强力扫描",
+      "fileName": "强力扫描.png",
+      "original": "https://p5.ssl.qhimg.com/t110b9a93018866d0f6aee0631f.png",
+      "category": "安全防护",
+      "description": "放大镜与四角取景框组合的 3D 图标，适合扫描入口、识别流程和检测模块。",
+      "tags": [
+        "搜索",
+        "扫描",
+        "检测",
+        "识别",
+        "3D"
+      ],
+      "scenes": [
+        "扫描入口",
+        "识别流程",
+        "检测模块"
+      ],
+      "localPath": "3d-icons/强力扫描.png"
+    },
+    {
+      "id": "清单",
+      "name": "清单",
+      "fileName": "清单.png",
+      "original": "https://p3.ssl.qhimg.com/t110b9a9301a026e362ca275969.png",
+      "category": "办公协同",
+      "description": "带大号勾选的夹板 3D 图标，适合核对清单、步骤完成和任务确认模块。",
+      "tags": [
+        "清单",
+        "大号勾选",
+        "核对清单",
+        "流程",
+        "3D"
+      ],
+      "scenes": [
+        "核对清单",
+        "步骤完成",
+        "任务确认模块"
+      ],
+      "localPath": "3d-icons/清单.png"
+    },
+    {
+      "id": "人员画像",
+      "name": "人员画像",
+      "fileName": "人员画像.png",
+      "original": "https://p1.ssl.qhimg.com/t110b9a930146c1e91509a0a158.png",
+      "category": "用户与沟通",
+      "description": "人物立像与数据底板组合的 3D 图标，适合画像摘要、用户分析和人物信息卡。",
+      "tags": [
+        "人物立像",
+        "数据",
+        "画像摘要",
+        "用户",
+        "3D"
+      ],
+      "scenes": [
+        "画像摘要",
+        "用户分析",
+        "人物信息卡"
+      ],
+      "localPath": "3d-icons/人员画像.png"
+    },
+    {
+      "id": "人员流",
+      "name": "人员流",
+      "fileName": "人员流.png",
+      "original": "https://p3.ssl.qhimg.com/t110b9a9301e1c8146f69e005a9.png",
+      "category": "运营与管理",
+      "description": "中心人物外包围轨道结构的 3D 图标，适合成员流转、组织概览和关系网络模块。",
+      "tags": [
+        "中心人物",
+        "轨道",
+        "关系网络",
+        "组织概览",
+        "3D"
+      ],
+      "scenes": [
+        "成员流转",
+        "组织概览",
+        "关系网络模块"
+      ],
+      "localPath": "3d-icons/人员流.png"
+    },
+    {
+      "id": "认证",
+      "name": "认证",
+      "fileName": "认证.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a93014575b329b5b39482.png",
+      "category": "安全防护",
+      "description": "带勾选中心章的绶带式 3D 图标，适合认证通过、可信标识和结果展示卡。",
+      "tags": [
+        "勋章",
+        "绶带",
+        "安全",
+        "可信标识",
+        "3D"
+      ],
+      "scenes": [
+        "认证通过",
+        "可信标识",
+        "结果展示卡"
+      ],
+      "localPath": "3d-icons/认证.png"
+    },
+    {
+      "id": "任务中心",
+      "name": "任务中心",
+      "fileName": "任务中心.png",
+      "original": "https://p4.ssl.qhimg.com/t110b9a93012cf236c733e0a09b.png",
+      "category": "办公协同",
+      "description": "带清单和勾选标记的夹板式 3D 图标，适合待办入口、任务列表和核对模块。",
+      "tags": [
+        "清单",
+        "任务",
+        "待办",
+        "调度",
+        "3D"
+      ],
+      "scenes": [
+        "待办入口",
+        "任务列表",
+        "核对模块"
+      ],
+      "localPath": "3d-icons/任务中心.png"
+    },
+    {
+      "id": "日志",
+      "name": "日志",
+      "fileName": "日志.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a9301885d9ed2a45f0f46.png",
+      "category": "数据治理",
+      "description": "带三行记录的单页文档 3D 图标，适合操作日志、记录列表和留痕模块。",
+      "tags": [
+        "日志",
+        "文档",
+        "记录",
+        "留痕",
+        "3D"
+      ],
+      "scenes": [
+        "操作日志",
+        "记录列表",
+        "留痕模块"
+      ],
+      "localPath": "3d-icons/日志.png"
+    },
+    {
+      "id": "上传头像",
+      "name": "上传头像",
+      "fileName": "上传头像.png",
+      "original": "https://p4.ssl.qhimg.com/t110b9a93011d1bf4f6d01b53ed.png",
+      "category": "用户与沟通",
+      "description": "人物轮廓与上箭头徽章组合的 3D 图标，适合头像上传、资料编辑和账号设置入口。",
+      "tags": [
+        "人物",
+        "上箭头",
+        "头像",
+        "文档",
+        "3D"
+      ],
+      "scenes": [
+        "头像上传",
+        "资料编辑",
+        "账号设置入口"
+      ],
+      "localPath": "3d-icons/上传头像.png"
+    },
+    {
+      "id": "升级设置",
+      "name": "升级设置",
+      "fileName": "升级设置.png",
+      "original": "https://p1.ssl.qhimg.com/t110b9a9301ece9d5ccfde0fa5b.png",
+      "category": "运营与管理",
+      "description": "云朵与上箭头徽章组合的 3D 图标，适合云升级、同步更新和版本配置说明。",
+      "tags": [
+        "云朵",
+        "上箭头",
+        "升级",
+        "配置",
+        "3D"
+      ],
+      "scenes": [
+        "云升级",
+        "同步更新",
+        "版本配置说明"
+      ],
+      "localPath": "3d-icons/升级设置.png"
+    },
+    {
+      "id": "数据统计",
+      "name": "数据统计",
+      "fileName": "数据统计.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a9301a82151a34b07c5f1.png",
+      "category": "数据治理",
+      "description": "趋势面板与环形统计徽章组合的 3D 图标，适合指标卡片、统计总览和报表模块。",
+      "tags": [
+        "数据",
+        "统计",
+        "图表",
+        "报表",
+        "3D"
+      ],
+      "scenes": [
+        "指标卡片",
+        "统计总览",
+        "报表模块"
+      ],
+      "localPath": "3d-icons/数据统计.png"
+    },
+    {
+      "id": "数字水印",
+      "name": "数字水印",
+      "fileName": "数字水印.png",
+      "original": "https://p5.ssl.qhimg.com/t110b9a9301c7aa3b96d809f031.png",
+      "category": "安全防护",
+      "description": "信息面板与印章组合的 3D 图标，适合水印说明、版权标识和内容保护区。",
+      "tags": [
+        "信息面板",
+        "印章",
+        "数字水印",
+        "版权标识",
+        "3D"
+      ],
+      "scenes": [
+        "水印说明",
+        "版权标识",
+        "内容保护区"
+      ],
+      "localPath": "3d-icons/数字水印.png"
+    },
+    {
+      "id": "搜索",
+      "name": "搜索",
+      "fileName": "搜索.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a9301cd33a12cb594ed54.png",
+      "category": "用户与沟通",
+      "description": "单个放大镜 3D 图标，适合搜索入口、检索模块和查询操作位。",
+      "tags": [
+        "搜索",
+        "用户",
+        "入口",
+        "3D"
+      ],
+      "scenes": [
+        "搜索入口",
+        "检索模块",
+        "查询操作位"
+      ],
+      "localPath": "3d-icons/搜索.png"
+    },
+    {
+      "id": "特定行为布控",
+      "name": "特定行为布控",
+      "fileName": "特定行为布控.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a93019339261960d2a2e6.png",
+      "category": "安全防护",
+      "description": "线框锥体内包含柱状图形的 3D 图标，适合行为分析、布控示意和监测模型展示。",
+      "tags": [
+        "线框锥体",
+        "数据",
+        "结构",
+        "安全",
+        "3D"
+      ],
+      "scenes": [
+        "行为分析",
+        "布控示意",
+        "监测模型展示"
+      ],
+      "localPath": "3d-icons/特定行为布控.png"
+    },
+    {
+      "id": "提交总结",
+      "name": "提交总结",
+      "fileName": "提交总结.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a9301b5ad32d0cc529f3b.png",
+      "category": "办公协同",
+      "description": "带上箭头徽章的夹板清单 3D 图标，适合提交动作、汇总上传和流程收尾节点。",
+      "tags": [
+        "清单",
+        "上箭头",
+        "提交",
+        "上传",
+        "3D"
+      ],
+      "scenes": [
+        "提交动作",
+        "汇总上传",
+        "收尾节点"
+      ],
+      "localPath": "3d-icons/提交总结.png"
+    },
+    {
+      "id": "通知通告",
+      "name": "通知通告",
+      "fileName": "通知通告.png",
+      "original": "https://p5.ssl.qhimg.com/t110b9a930116926bb28db5bca3.png",
+      "category": "用户与沟通",
+      "description": "扩音喇叭 3D 图标，适合公告发布、通知栏和广播提示模块。",
+      "tags": [
+        "通知",
+        "告警",
+        "公告",
+        "提醒",
+        "3D"
+      ],
+      "scenes": [
+        "公告发布",
+        "通知栏",
+        "广播提示模块"
+      ],
+      "localPath": "3d-icons/通知通告.png"
+    },
+    {
+      "id": "推理智能体",
+      "name": "推理智能体",
+      "fileName": "推理智能体.png",
+      "original": "https://p4.ssl.qhimg.com/t110b9a9301faac9b0e2d80e7ce.png",
+      "category": "AI能力",
+      "description": "中心球体与环形轨道组合的 3D 图标，适合智能体展示、推理能力说明和产品封面。",
+      "tags": [
+        "轨道",
+        "AI",
+        "推理能力",
+        "入口",
+        "3D"
+      ],
+      "scenes": [
+        "智能体展示",
+        "能力说明",
+        "产品封面"
+      ],
+      "localPath": "3d-icons/推理智能体.png"
+    },
+    {
+      "id": "网络检测",
+      "name": "网络检测",
+      "fileName": "网络检测.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a930187e82a4a3bf8e3e8.png",
+      "category": "设备与网络",
+      "description": "地球网格与放大镜组合的 3D 图标，适合网络巡检、连接分析和链路说明区。",
+      "tags": [
+        "网络",
+        "巡检",
+        "连接",
+        "链路",
+        "3D"
+      ],
+      "scenes": [
+        "网络巡检",
+        "连接分析",
+        "链路说明区"
+      ],
+      "localPath": "3d-icons/网络检测.png"
+    },
+    {
+      "id": "网站访问研判",
+      "name": "网站访问研判",
+      "fileName": "网站访问研判.png",
+      "original": "https://p5.ssl.qhimg.com/t110b9a93019e6ab5d0045e94c2.png",
+      "category": "安全防护",
+      "description": "浏览器窗口与立方结构组合的 3D 图标，适合网页分析、访问概览和站点模块说明。",
+      "tags": [
+        "窗口",
+        "立方体",
+        "数据",
+        "访问概览",
+        "3D"
+      ],
+      "scenes": [
+        "网页分析",
+        "访问概览",
+        "站点模块说明"
+      ],
+      "localPath": "3d-icons/网站访问研判.png"
+    },
+    {
+      "id": "文档-1",
+      "name": "文档-1",
+      "fileName": "文档-1.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a9301e53f439cf66dd6d2.png",
+      "category": "文档与知识",
+      "description": "文件收纳托盘中的多页文档 3D 图标，适合资料列表、文档集合和内容入口区。",
+      "tags": [
+        "收纳托盘",
+        "文档",
+        "入口",
+        "3D"
+      ],
+      "scenes": [
+        "资料列表",
+        "文档集合",
+        "内容入口区"
+      ],
+      "localPath": "3d-icons/文档-1.png"
+    },
+    {
+      "id": "文档",
+      "name": "文档",
+      "fileName": "文档.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a9301aab225845b01349e.png",
+      "category": "文档与知识",
+      "description": "简洁单页文档卡片 3D 图标，适合文档入口、说明资料和文本页面模块。",
+      "tags": [
+        "文档",
+        "内容",
+        "资料",
+        "文本",
+        "3D"
+      ],
+      "scenes": [
+        "文档入口",
+        "说明资料",
+        "文本页面模块"
+      ],
+      "localPath": "3d-icons/文档.png"
+    },
+    {
+      "id": "文档检测",
+      "name": "文档检测",
+      "fileName": "文档检测.png",
+      "original": "https://p5.ssl.qhimg.com/t110b9a9301e926b4cf62b70302.png",
+      "category": "安全防护",
+      "description": "文件盒与防护盾牌组合的 3D 图标，适合文档核验、安全检测和审查流程说明。",
+      "tags": [
+        "文件",
+        "盾牌",
+        "文档",
+        "安全",
+        "3D"
+      ],
+      "scenes": [
+        "文档核验",
+        "安全检测",
+        "审查流程说明"
+      ],
+      "localPath": "3d-icons/文档检测.png"
+    },
+    {
+      "id": "文件备份",
+      "name": "文件备份",
+      "fileName": "文件备份.png",
+      "original": "https://p1.ssl.qhimg.com/t110b9a9301b291b681462ac6d9.png",
+      "category": "文档与知识",
+      "description": "收纳盒中插有多张文件的 3D 图标，适合备份中心、资料归档和文件存储模块。",
+      "tags": [
+        "文件",
+        "备份",
+        "文档",
+        "入口",
+        "3D"
+      ],
+      "scenes": [
+        "备份中心",
+        "资料归档",
+        "文件存储模块"
+      ],
+      "localPath": "3d-icons/文件备份.png"
+    },
+    {
+      "id": "文件转发",
+      "name": "文件转发",
+      "fileName": "文件转发.png",
+      "original": "https://p1.ssl.qhimg.com/t110b9a930139f749c4f4b3ad44.png",
+      "category": "文档与知识",
+      "description": "文件夹与右箭头徽章组合的 3D 图标，适合文件分享、流转操作和转发入口。",
+      "tags": [
+        "文件夹",
+        "右箭头",
+        "文件",
+        "转发",
+        "3D"
+      ],
+      "scenes": [
+        "文件分享",
+        "流转操作",
+        "转发入口"
+      ],
+      "localPath": "3d-icons/文件转发.png"
+    },
+    {
+      "id": "消息",
+      "name": "消息",
+      "fileName": "消息.png",
+      "original": "https://p1.ssl.qhimg.com/t110b9a9301e8c5304476acb263.png",
+      "category": "用户与沟通",
+      "description": "带三个圆点的对话气泡 3D 图标，适合消息中心、聊天提醒和会话入口。",
+      "tags": [
+        "气泡",
+        "消息",
+        "聊天",
+        "会话",
+        "3D"
+      ],
+      "scenes": [
+        "消息中心",
+        "聊天提醒",
+        "会话入口"
+      ],
+      "localPath": "3d-icons/消息.png"
+    },
+    {
+      "id": "虚开税票",
+      "name": "虚开税票",
+      "fileName": "虚开税票.png",
+      "original": "https://p3.ssl.qhimg.com/t110b9a9301c555c77acde15ab9.png",
+      "category": "安全防护",
+      "description": "带页签结构的票据卡片 3D 图标，适合票据识别、单据审核和凭证类模块。",
+      "tags": [
+        "票据",
+        "单据",
+        "审核",
+        "安全",
+        "3D"
+      ],
+      "scenes": [
+        "票据识别",
+        "单据审核",
+        "凭证类模块"
+      ],
+      "localPath": "3d-icons/虚开税票.png"
+    },
+    {
+      "id": "学习中心",
+      "name": "学习中心",
+      "fileName": "学习中心.png",
+      "original": "https://p5.ssl.qhimg.com/t110b9a9301299d07bc92e9d851.png",
+      "category": "办公协同",
+      "description": "两本并排书册的 3D 图标，适合课程导航、学习入口和阅读模块。",
+      "tags": [
+        "书册",
+        "课程",
+        "学习",
+        "阅读",
+        "3D"
+      ],
+      "scenes": [
+        "课程导航",
+        "学习入口",
+        "阅读模块"
+      ],
+      "localPath": "3d-icons/学习中心.png"
+    },
+    {
+      "id": "移动设备、手机",
+      "name": "移动设备、手机",
+      "fileName": "移动设备、手机.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a9301513371c3f25152bb.png",
+      "category": "设备与网络",
+      "description": "简洁手机设备 3D 图标，适合移动端入口、设备展示和多端说明位。",
+      "tags": [
+        "手机",
+        "移动端",
+        "设备",
+        "多端",
+        "3D"
+      ],
+      "scenes": [
+        "移动端入口",
+        "设备展示",
+        "多端说明位"
+      ],
+      "localPath": "3d-icons/移动设备、手机.png"
+    },
+    {
+      "id": "用户",
+      "name": "用户",
+      "fileName": "用户.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a93018bdadde04dae1b34.png",
+      "category": "用户与沟通",
+      "description": "简化人物剪影 3D 图标，适合成员列表、用户入口和头像占位。",
+      "tags": [
+        "人物",
+        "用户",
+        "成员",
+        "头像",
+        "3D"
+      ],
+      "scenes": [
+        "成员列表",
+        "用户入口",
+        "头像占位"
+      ],
+      "localPath": "3d-icons/用户.png"
+    },
+    {
+      "id": "用户反馈",
+      "name": "用户反馈",
+      "fileName": "用户反馈.png",
+      "original": "https://p1.ssl.qhimg.com/t110b9a93018006be622e1f5041.png",
+      "category": "用户与沟通",
+      "description": "人物轮廓与书写笔组合的 3D 图标，适合反馈收集、意见入口和回访问卷模块。",
+      "tags": [
+        "人物",
+        "书写笔",
+        "反馈收集",
+        "意见入口",
+        "3D"
+      ],
+      "scenes": [
+        "反馈收集",
+        "意见入口",
+        "回访问卷模块"
+      ],
+      "localPath": "3d-icons/用户反馈.png"
+    },
+    {
+      "id": "用户评论",
+      "name": "用户评论",
+      "fileName": "用户评论.png",
+      "original": "https://p3.ssl.qhimg.com/t110b9a930117974541612afeef.png",
+      "category": "用户与沟通",
+      "description": "带爱心标记的对话气泡 3D 图标，适合评论互动、点赞反馈和社区内容模块。",
+      "tags": [
+        "气泡",
+        "爱心标记",
+        "评论",
+        "点赞反馈",
+        "3D"
+      ],
+      "scenes": [
+        "评论互动",
+        "点赞反馈",
+        "社区内容模块"
+      ],
+      "localPath": "3d-icons/用户评论.png"
+    },
+    {
+      "id": "邮件",
+      "name": "邮件",
+      "fileName": "邮件.png",
+      "original": "https://p4.ssl.qhimg.com/t110b9a930146653153e0f9829d.png",
+      "category": "用户与沟通",
+      "description": "带勾选盾牌的信封 3D 图标，适合收件入口、邮件触达和送达提示。",
+      "tags": [
+        "信封",
+        "邮件",
+        "盾牌",
+        "送达",
+        "3D"
+      ],
+      "scenes": [
+        "收件入口",
+        "邮件触达",
+        "送达提示"
+      ],
+      "localPath": "3d-icons/邮件.png"
+    },
+    {
+      "id": "语言理解",
+      "name": "语言理解",
+      "fileName": "语言理解.png",
+      "original": "https://p4.ssl.qhimg.com/t110b9a9301928a0f6963c9c36e.png",
+      "category": "AI能力",
+      "description": "带柱状图形和勾选圆章的六边形面板 3D 图标，适合结果判定、识别校验和能力评估卡。",
+      "tags": [
+        "面板",
+        "数据",
+        "勋章",
+        "校验",
+        "3D"
+      ],
+      "scenes": [
+        "结果判定",
+        "识别校验",
+        "能力评估卡"
+      ],
+      "localPath": "3d-icons/语言理解.png"
+    },
+    {
+      "id": "域名",
+      "name": "域名",
+      "fileName": "域名.png",
+      "original": "https://p3.ssl.qhimg.com/t110b9a930164e89a7283d5c331.png",
+      "category": "设备与网络",
+      "description": "写有 WWW 的圆形标牌 3D 图标，适合站点入口、域名管理和网页资源说明。",
+      "tags": [
+        "域名",
+        "圆形标牌",
+        "站点",
+        "设备",
+        "3D"
+      ],
+      "scenes": [
+        "站点入口",
+        "域名管理",
+        "网页资源说明"
+      ],
+      "localPath": "3d-icons/域名.png"
+    },
+    {
+      "id": "远程登录",
+      "name": "远程登录",
+      "fileName": "远程登录.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a93011eb7329554bc9503.png",
+      "category": "安全防护",
+      "description": "显示器与双向箭头徽章组合的 3D 图标，适合远程接入、登录切换和连接管理模块。",
+      "tags": [
+        "显示器",
+        "双向箭头",
+        "连接",
+        "远程登录",
+        "3D"
+      ],
+      "scenes": [
+        "远程接入",
+        "登录切换",
+        "连接管理模块"
+      ],
+      "localPath": "3d-icons/远程登录.png"
+    },
+    {
+      "id": "账号",
+      "name": "账号",
+      "fileName": "账号.png",
+      "original": "https://p5.ssl.qhimg.com/t110b9a930152628d0f35c958ba.png",
+      "category": "用户与沟通",
+      "description": "带表情弧线的人物头像 3D 图标，适合账号中心、个人资料和身份入口。",
+      "tags": [
+        "人物",
+        "账号",
+        "身份",
+        "资料",
+        "3D"
+      ],
+      "scenes": [
+        "账号中心",
+        "个人资料",
+        "身份入口"
+      ],
+      "localPath": "3d-icons/账号.png"
+    },
+    {
+      "id": "证书",
+      "name": "证书",
+      "fileName": "证书.png",
+      "original": "https://p4.ssl.qhimg.com/t110b9a93018d07ca8c4bb664e7.png",
+      "category": "安全防护",
+      "description": "带奖章徽记的证书卡片 3D 图标，适合资质说明、证书展示和证明材料模块。",
+      "tags": [
+        "安全",
+        "勋章",
+        "资质说明",
+        "证明材料",
+        "3D"
+      ],
+      "scenes": [
+        "资质说明",
+        "证书展示",
+        "证明材料模块"
+      ],
+      "localPath": "3d-icons/证书.png"
+    },
+    {
+      "id": "知识库",
+      "name": "知识库",
+      "fileName": "知识库.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a930187bb2d05a0ebec60.png",
+      "category": "文档与知识",
+      "description": "三本并列书册的 3D 图标，适合知识沉淀、资料库入口和内容归档区。",
+      "tags": [
+        "书册",
+        "知识",
+        "文档",
+        "归档",
+        "3D"
+      ],
+      "scenes": [
+        "知识沉淀",
+        "资料库入口",
+        "内容归档区"
+      ],
+      "localPath": "3d-icons/知识库.png"
+    },
+    {
+      "id": "智能体",
+      "name": "智能体",
+      "fileName": "智能体.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a93012b2715c4004ee6a3.png",
+      "category": "AI能力",
+      "description": "带 AI 面屏的机器人头盔 3D 图标，适合智能助手入口、机器人形象和 AI 功能介绍。",
+      "tags": [
+        "机器人",
+        "AI",
+        "智能助手",
+        "诊断",
+        "3D"
+      ],
+      "scenes": [
+        "智能助手入口",
+        "机器人形象",
+        "AI功能介绍"
+      ],
+      "localPath": "3d-icons/智能体.png"
+    },
+    {
+      "id": "智能体蜂群",
+      "name": "智能体蜂群",
+      "fileName": "智能体蜂群.png",
+      "original": "https://p4.ssl.qhimg.com/t110b9a93010cc9b6e1a43b3d00.png",
+      "category": "AI能力",
+      "description": "蜂窝单元面板式 3D 图标，适合群体协作、节点集群和多单元能力展示。",
+      "tags": [
+        "结构",
+        "群体协作",
+        "流程",
+        "能力展示",
+        "3D"
+      ],
+      "scenes": [
+        "群体协作",
+        "节点集群",
+        "能力展示"
+      ],
+      "localPath": "3d-icons/智能体蜂群.png"
+    },
+    {
+      "id": "桌面系统",
+      "name": "桌面系统",
+      "fileName": "桌面系统.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a9301a141394b4e28e0ea.png",
+      "category": "设备与网络",
+      "description": "显示器与柱状徽章组合的 3D 图标，适合桌面端概览、数据卡片和终端入口。",
+      "tags": [
+        "显示器",
+        "柱状徽章",
+        "终端",
+        "设备",
+        "3D"
+      ],
+      "scenes": [
+        "桌面端概览",
+        "数据卡片",
+        "终端入口"
+      ],
+      "localPath": "3d-icons/桌面系统.png"
+    },
+    {
+      "id": "综合场景",
+      "name": "综合场景",
+      "fileName": "综合场景.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a9301bd63470317e124ed.png",
+      "category": "运营与管理",
+      "description": "四瓣拼合的抽象 3D 图标，适合场景总览、功能分组和模块导航区。",
+      "tags": [
+        "四瓣拼合",
+        "抽象图形",
+        "功能分组",
+        "场景总览",
+        "3D"
+      ],
+      "scenes": [
+        "场景总览",
+        "功能分组",
+        "模块导航区"
+      ],
+      "localPath": "3d-icons/综合场景.png"
+    },
+    {
+      "id": "总结",
+      "name": "总结",
+      "fileName": "总结.png",
+      "original": "https://p3.ssl.qhimg.com/t110b9a93017dede674b62c81e7.png",
+      "category": "办公协同",
+      "description": "带星形圆章的绶带式 3D 图标，适合结果总结、里程碑展示和重点结论卡。",
+      "tags": [
+        "勋章",
+        "绶带",
+        "数据",
+        "里程碑",
+        "3D"
+      ],
+      "scenes": [
+        "结果总结",
+        "里程碑展示",
+        "重点结论卡"
+      ],
+      "localPath": "3d-icons/总结.png"
+    },
+    {
+      "id": "AI课程学习",
+      "name": "AI课程学习",
+      "fileName": "AI课程学习.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a93019cd9a3524dd513a5.png",
+      "category": "AI能力",
+      "description": "带播放标识和 AI 圆章的卡片式 3D 图标，适合课程入口、视频学习卡片和 AI 能力介绍位。",
+      "tags": [
+        "媒体",
+        "AI",
+        "课程",
+        "学习",
+        "3D"
+      ],
+      "scenes": [
+        "课程入口",
+        "学习卡片",
+        "能力介绍位"
+      ],
+      "localPath": "3d-icons/AI课程学习.png"
+    },
+    {
+      "id": "API MCP",
+      "name": "API MCP",
+      "fileName": "API MCP.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a93015c4143247d9d41e7.png",
+      "category": "AI能力",
+      "description": "写有 API 的圆形徽章 3D 图标，适合接口能力卡片、开发者入口和接入说明区。",
+      "tags": [
+        "API",
+        "接口",
+        "开发者",
+        "连接",
+        "3D"
+      ],
+      "scenes": [
+        "能力卡片",
+        "开发者入口",
+        "接入说明区"
+      ],
+      "localPath": "3d-icons/API MCP.png"
+    },
+    {
+      "id": "MCP服务",
+      "name": "MCP服务",
+      "fileName": "MCP服务.png",
+      "original": "https://p0.ssl.qhimg.com/t110b9a9301e8eea13d5e760e13.png",
+      "category": "AI能力",
+      "description": "带字母面板和星形徽章的 3D 图标，适合服务推荐卡片、能力目录和功能入口位。",
+      "tags": [
+        "字母面板",
+        "星形徽章",
+        "服务卡片",
+        "能力目录",
+        "3D"
+      ],
+      "scenes": [
+        "推荐卡片",
+        "能力目录",
+        "功能入口位"
+      ],
+      "localPath": "3d-icons/MCP服务.png"
+    },
+    {
+      "id": "OA",
+      "name": "OA",
+      "fileName": "OA.png",
+      "original": "https://p3.ssl.qhimg.com/t110b9a9301a6a88f5a63c62bf9.png",
+      "category": "办公协同",
+      "description": "带 OA 字样的浏览器窗口与消息气泡 3D 图标，适合办公门户、协同工作台和内部门户入口。",
+      "tags": [
+        "OA",
+        "窗口",
+        "消息",
+        "办公",
+        "3D"
+      ],
+      "scenes": [
+        "办公门户",
+        "协同工作台",
+        "内部门户入口"
+      ],
+      "localPath": "3d-icons/OA.png"
+    },
+    {
+      "id": "u盘",
+      "name": "u盘",
+      "fileName": "u盘.png",
+      "original": "https://p2.ssl.qhimg.com/t110b9a9301f20d71e34b41861e.png",
+      "category": "设备与网络",
+      "description": "带闪电标记的 USB 存储器 3D 图标，适合设备管理、文件导入和本地资源模块。",
+      "tags": [
+        "USB",
+        "闪电标记",
+        "存储器",
+        "文件",
+        "3D"
+      ],
+      "scenes": [
+        "设备管理",
+        "文件导入",
+        "本地资源模块"
+      ],
+      "localPath": "3d-icons/u盘.png"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Enterprise PPT Skill"
+  short_description: "生成企业内部 HTML PPT、培训课件和汇报材料工作流"
+  default_prompt: "Use $enterprise-ppt-skill to turn my outline or source document into a structured enterprise HTML PPT."

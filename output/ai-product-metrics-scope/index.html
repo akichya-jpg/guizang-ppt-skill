@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI产品的核心指标怎么定，功能范围如何收敛 · Enterprise Deck</title>
+<style>
+  :root{
+    /* Enterprise visual tokens. Replace these after brand direction is provided. */
+    --paper:#f7f6f1;
+    --surface:#ffffff;
+    --surface-muted:#eceae2;
+    --ink:#101010;
+    --ink-soft:#2c2c2c;
+    --muted:#686868;
+    --line:#d8d5cc;
+    --line-strong:#101010;
+    --accent:#0057ff;
+    --accent-strong:#0043c7;
+    --accent-on:#ffffff;
+    --warning:#ff5a1f;
+    --success:#c8ff00;
+    --grid:rgba(16,16,16,.07);
+    --nav-safe-bottom:8vh;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"SF Mono","JetBrains Mono","Cascadia Code","Consolas","Liberation Mono",monospace;
+    --ease:cubic-bezier(.2,0,.38,.9);
+  }
+
+  *{box-sizing:border-box}
+  html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans);font-feature-settings:"tnum","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{letter-spacing:0}
+  #deck{position:fixed;inset:0;display:flex;width:10000vw;height:100vh;transition:transform .72s var(--ease);will-change:transform;z-index:2}
+  .slide{position:relative;width:100vw;height:100vh;flex:0 0 100vw;overflow:hidden;background:var(--paper);color:var(--ink);padding:5.2vh 5vw 6.8vh;display:flex;flex-direction:column}
+  .slide::before{content:"";position:absolute;inset:5.2vh 5vw 6.8vh;pointer-events:none;background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px calc(100% / 12));z-index:0}
+  .slide.dark{background:var(--ink);color:var(--paper)}
+  .slide.dark::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px calc(100% / 12))}
+  .slide.accent{background:var(--accent);color:var(--accent-on)}
+  .slide.accent::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px calc(100% / 12))}
+  .slide.grey{background:var(--surface-muted)}
+
+  .e-canvas{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto;gap:3.2vh;min-height:100%;width:100%}
+  .e-chrome{display:flex;align-items:flex-start;justify-content:space-between;border-top:2px solid currentColor;padding-top:14px;font-family:var(--mono);font-size:14px;line-height:1.3;letter-spacing:0;text-transform:uppercase;color:currentColor}
+  .e-chrome .left,.e-chrome .right{display:flex;gap:18px;align-items:center}
+  .e-chrome .right{text-align:right;color:inherit;opacity:.68}
+  .e-tag{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 12px;background:var(--accent);color:var(--accent-on);font-family:var(--mono);font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0}
+  .e-tag.ink{background:var(--ink);color:var(--paper)}
+  .dark .e-tag.ink{background:var(--paper);color:var(--ink)}
+  .e-tag.line{background:transparent;color:currentColor;border:1px solid currentColor}
+  .e-foot{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid currentColor;padding-top:12px;font-family:var(--mono);font-size:14px;line-height:1.35;letter-spacing:0;text-transform:uppercase;opacity:.72}
+  .e-foot strong{font-family:var(--sans);font-size:18px;letter-spacing:0}
+
+  .e-hero{margin:0;font-size:min(8.4vw,15vh);line-height:.98;font-weight:800;letter-spacing:0}
+  .e-title-xl{margin:0;font-size:min(5.6vw,10vh);line-height:1.04;font-weight:800;letter-spacing:0}
+  .e-title-lg{margin:0;font-size:min(4.2vw,7.6vh);line-height:1.08;font-weight:800;letter-spacing:0}
+  .e-title-md{margin:0;font-size:min(2.4vw,4.6vh);line-height:1.18;font-weight:800;letter-spacing:0}
+  .e-kicker{font-family:var(--mono);font-size:14px;font-weight:600;line-height:1.3;text-transform:uppercase;color:var(--accent);letter-spacing:0}
+  .dark .e-kicker,.accent .e-kicker{color:var(--success)}
+  .e-lead{font-size:max(24px,1.5vw);line-height:1.45;font-weight:500;color:var(--ink-soft);margin:0}
+  .dark .e-lead,.accent .e-lead{color:rgba(255,255,255,.84)}
+  .e-body{font-size:max(18px,1.05vw);line-height:1.58;font-weight:400;color:var(--ink-soft);margin:0}
+  .dark .e-body,.accent .e-body{color:rgba(255,255,255,.78)}
+  .e-body-sm{font-size:max(16px,.94vw);line-height:1.5;font-weight:500;color:var(--muted);margin:0}
+  .dark .e-body-sm,.accent .e-body-sm{color:rgba(255,255,255,.68)}
+  .e-meta{font-family:var(--mono);font-size:14px;font-weight:600;line-height:1.3;text-transform:uppercase;color:var(--muted);letter-spacing:0}
+
+  .e-frame{min-height:0;display:grid;gap:3vh}
+  .e-grid-12{display:grid;grid-template-columns:repeat(12,1fr);gap:2.6vh 1.6vw;align-items:start;min-height:0}
+  .span-2{grid-column:span 2}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-9{grid-column:span 9}.span-12{grid-column:span 12}
+  .e-split{display:grid;grid-template-columns:5fr 7fr;gap:4vw;align-items:start;min-height:0}
+  .e-split.reverse{grid-template-columns:7fr 5fr}
+  .e-two{display:grid;grid-template-columns:1fr 1fr;gap:3vw 3vh;align-items:start}
+  .e-three{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;align-items:stretch}
+  .e-four{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:2.6vh 2.6vw;min-height:0}
+  .e-six{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:2.2vh 2vw;min-height:0}
+  .e-stack{display:flex;flex-direction:column;gap:2vh}
+  .e-row{display:flex;align-items:center;gap:1.4vw;min-width:0}
+
+  .e-rule{height:1px;background:currentColor;opacity:.2;width:100%}
+  .e-rule.strong{height:2px;opacity:1}
+  .e-rule.accent{background:var(--accent);opacity:1;height:3px}
+  .e-vrule{width:1px;min-height:100%;background:currentColor;opacity:.2}
+  .e-highlight{background:var(--accent);color:var(--accent-on);padding:.02em .18em}
+  .e-ink-panel{background:var(--ink);color:var(--paper);padding:3vh 2.4vw}
+  .e-accent-panel{background:var(--accent);color:var(--accent-on);padding:3vh 2.4vw}
+
+  .e-block{background:var(--surface);padding:2.4vh 2vw;min-height:0;display:flex;flex-direction:column;gap:1.5vh;border-top:3px solid var(--accent)}
+  .e-block.ink{background:var(--ink);color:var(--paper);border-top-color:var(--success)}
+  .e-block.accent{background:var(--accent);color:var(--accent-on);border-top-color:var(--ink)}
+  .e-block.line{background:transparent;border:1px solid var(--line-strong);border-top-width:3px}
+  .e-block .num{font-family:var(--mono);font-size:min(4.8vw,8.4vh);line-height:.9;font-weight:800;color:var(--accent)}
+  .e-block.ink .num{color:var(--success)}
+  .e-block.accent .num{color:var(--accent-on)}
+  .e-block h3{margin:0;font-size:max(24px,1.65vw);line-height:1.25;font-weight:800}
+  .e-block p{margin:0;font-size:max(16px,.96vw);line-height:1.48;color:var(--muted);font-weight:500}
+  .e-block.ink p,.e-block.accent p{color:rgba(255,255,255,.78)}
+
+  .e-toc-card{background:var(--surface);padding:3vh 2vw;display:flex;flex-direction:column;gap:2vh;min-height:240px}
+  .e-toc-card.active{background:var(--ink);color:var(--paper)}
+  .e-toc-card .num{font-family:var(--mono);font-size:min(5vw,8vh);font-weight:800;line-height:.9;color:var(--accent)}
+  .e-toc-card.active .num{color:var(--success)}
+  .e-toc-list{display:grid;grid-template-columns:repeat(3,1fr);gap:2vh 3vw}
+  .e-toc-row{display:grid;grid-template-columns:56px 1fr;gap:18px;border-bottom:1px solid var(--line);padding:1.2vh 0 1.6vh}
+  .e-toc-row .num{font-family:var(--mono);font-weight:800;color:var(--accent);font-size:28px}
+
+  .e-process{display:grid;gap:1.8vh}
+  .e-step{display:grid;grid-template-columns:96px 1fr;gap:2vw;align-items:start;border-top:1px solid var(--line-strong);padding-top:1.8vh}
+  .e-step .num{font-family:var(--mono);font-size:min(4.5vw,7.6vh);line-height:.9;font-weight:800;color:var(--accent)}
+  .e-step.active{background:var(--ink);color:var(--paper);padding:2vh 2vw;border-top:0}
+  .e-step.active .num{color:var(--success)}
+
+  .e-kpi{font-family:var(--sans);font-size:min(10vw,17vh);line-height:.82;font-weight:900;letter-spacing:0}
+  .e-kpi .unit{font-size:.22em;font-weight:700;margin-left:.08em}
+  .e-data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw}
+  .e-data-card{border-top:3px solid var(--accent);padding-top:1.8vh}
+  .e-data-card .value{font-family:var(--sans);font-size:min(5vw,8.8vh);font-weight:900;line-height:.9}
+  .e-data-card .label{font-size:max(16px,.96vw);line-height:1.45;color:var(--muted);font-weight:500;margin-top:1.2vh}
+
+  .e-image{position:relative;width:100%;overflow:hidden;background:var(--surface-muted);display:flex;align-items:center;justify-content:center;min-height:260px}
+  .e-image img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
+  .e-image.fit-contain img{object-fit:contain}
+  .e-image.r-21x9{aspect-ratio:21/9;max-height:52vh}
+  .e-image.r-16x9{aspect-ratio:16/9;max-height:60vh}
+  .e-image.r-16x10{aspect-ratio:16/10;max-height:58vh}
+  .e-image.r-4x3{aspect-ratio:4/3;max-height:58vh}
+  .e-image::after{content:attr(data-caption);position:absolute;left:16px;bottom:14px;background:var(--accent);color:var(--accent-on);font-family:var(--mono);font-size:14px;font-weight:600;padding:8px 10px;text-transform:uppercase}
+  .e-placeholder{background:var(--surface-muted);border:1px solid var(--line);min-height:240px;display:grid;place-items:center;color:var(--muted);font-family:var(--mono);font-size:14px;font-weight:600;text-transform:uppercase}
+
+  .e-visual-anchor{display:flex;align-items:center;justify-content:center;min-width:0}
+  .e-visual-anchor.left{justify-content:flex-start}
+  .e-3d-icon{display:block;width:96px;height:96px;object-fit:contain;object-position:center center;flex:0 0 auto}
+  .e-3d-icon.s-128{width:128px;height:128px}
+
+  .e-compare{display:grid;grid-template-columns:1fr 1px 1fr;gap:3vw;align-items:stretch}
+  .e-case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.6vh 2.6vw}
+  .e-practice-zone{border:2px solid var(--ink);min-height:190px;padding:2.2vh 2vw;background:transparent}
+  .dark .e-practice-zone{border-color:var(--paper)}
+  .e-lines{display:grid;gap:2.2vh;margin-top:3vh}
+  .e-lines span{display:block;height:1px;background:currentColor;opacity:.25}
+
+  .nav-safe{padding-bottom:var(--nav-safe-bottom)}
+  [data-anim]{opacity:0;transform:translateY(12px)}
+  .is-active [data-anim]{animation:eFade .48s var(--ease) forwards;animation-delay:calc(var(--i,0) * 70ms)}
+  @keyframes eFade{to{opacity:1;transform:none}}
+
+  #nav{position:fixed;left:50%;bottom:2vh;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center}
+  #nav button{width:10px;height:10px;border:0;background:rgba(16,16,16,.25);padding:0;cursor:pointer}
+  #nav button.active{width:28px;background:var(--accent)}
+  body.dark-bg #nav button{background:rgba(255,255,255,.32)}
+  body.dark-bg #nav button.active{background:var(--success)}
+  #counter{position:fixed;right:2.2vw;bottom:1.8vh;z-index:31;font-family:var(--mono);font-size:14px;color:var(--muted)}
+  #overview{position:fixed;inset:0;background:rgba(16,16,16,.92);z-index:80;display:none;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:42px;overflow:auto}
+  #overview.open{display:grid}
+  .ov-card{height:130px;background:var(--paper);color:var(--ink);border:2px solid transparent;padding:16px;text-align:left;font-family:var(--sans);cursor:pointer}
+  .ov-card.active{border-color:var(--accent)}
+  .ov-card .ov-num{font-family:var(--mono);font-weight:800;color:var(--accent);margin-bottom:10px}
+  .ov-card .ov-title{font-weight:800;font-size:18px;line-height:1.25}
+
+  @media (max-aspect-ratio:4/3){
+    .e-title-xl{font-size:min(7vw,8vh)}
+    .e-hero{font-size:min(9vw,11vh)}
+    .e-three,.e-data-grid,.e-toc-list{grid-template-columns:1fr}
+    .e-four,.e-six,.e-case-grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<main id="deck">
+<section class="slide accent" data-layout="ENT-COVER" data-slide-type="cover" data-text-density="low" data-title="AI产品核心指标与范围收敛" data-route="slide_type=cover;item_count=1;text_density=low;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">COURSE</span></div>
+      <div class="right">SOURCE PPT / TEXT REBUILD</div>
+    </header>
+
+    <div class="e-grid-12" style="min-height:0;align-items:center">
+      <div class="span-8 e-stack" data-anim>
+        <div class="e-kicker">PRODUCT METHOD / INTERNAL TRAINING</div>
+        <h1 class="e-title-xl">AI产品的核心指标怎么定，<br>功能范围如何收敛</h1>
+        <p class="e-lead">用指标建立判断标准，用收敛确定第一版边界</p>
+      </div>
+      <div class="span-4 e-ink-panel" data-anim style="--i:1">
+        <div class="e-visual-anchor left"><img class="e-3d-icon s-128" src="images/icons/3d/大模型.png" alt="" data-visual-resource="3d" data-visual-id="大模型" data-visual-group="cover-anchor" data-image-slot="ent-icon-3d-128"></div>
+        <div style="font-family:var(--mono);font-weight:800;text-transform:uppercase">Training Deck</div>
+        <h2 class="e-title-md">从“感觉不错”到“可以上线”</h2>
+        <p style="line-height:1.55;font-weight:500">面向产品、研发、算法、运营和业务团队，共同建立 AI V1 的判断尺子。</p>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>01</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-4" data-slide-type="content" data-text-density="medium" data-title="学习目标" data-route="slide_type=content;item_count=4;text_density=medium;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">OUTCOME</span></div>
+      <div class="right">INTRO / 00</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack">
+        <div class="e-kicker">LEARNING OUTCOMES</div>
+        <h2 class="e-title-lg">学完这节课，你要能做出 4 个判断</h2>
+        <p class="e-body">这不是指标名词课，而是把 AI 产品第一版做小、做稳、做可判断的方法课。</p>
+      </div>
+      <div class="e-four">
+        <article class="e-block" data-fit="item"><div class="num">01</div><h3>找到核心目标</h3><p>找出 AI 产品真正要服务的用户目标，而不是堆能力。</p></article>
+        <article class="e-block ink" data-fit="item"><div class="num">02</div><h3>设计核心指标</h3><p>为 AI 产品设计 3-5 个用户能感知的核心指标。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">03</div><h3>设定通过线</h3><p>给关键指标设定上线前的最低可接受标准。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">04</div><h3>收敛功能范围</h3><p>用指标决定哪些功能先做、弱化、延后或砍掉。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>02</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-TOC-EXTENDED" data-slide-type="toc" data-text-density="medium" data-title="课程目录" data-route="slide_type=toc;item_count=7;text_density=medium;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">MAP</span></div>
+      <div class="right">INTRO / 00</div>
+    </header>
+
+    <div class="e-split">
+      <div class="e-ink-panel">
+        <div style="font-family:var(--mono);font-weight:800;text-transform:uppercase">Course Map</div>
+        <h2 class="e-title-lg">7 个部分，<br>从判断标准到范围收敛</h2>
+        <p style="line-height:1.55;font-weight:500">目录超过四节时采用分组列表，先让学员看见路径，再进入每一章。</p>
+      </div>
+      <div class="e-toc-list">
+        <div>
+          <div class="e-kicker">A / 判断标准</div>
+          <div class="e-toc-row"><span class="num">01</span><span>为什么第一版不能靠感觉判断</span></div>
+          <div class="e-toc-row"><span class="num">02</span><span>为什么 AI 产品要先定指标</span></div>
+        </div>
+        <div>
+          <div class="e-kicker">B / 指标方法</div>
+          <div class="e-toc-row"><span class="num">03</span><span>怎么定义 AI 产品核心指标</span></div>
+          <div class="e-toc-row"><span class="num">04</span><span>AI 产品的指标看哪几类</span></div>
+        </div>
+        <div>
+          <div class="e-kicker">C / 收敛与练习</div>
+          <div class="e-toc-row"><span class="num">05</span><span>怎么用指标收敛功能范围</span></div>
+          <div class="e-toc-row"><span class="num">06</span><span>课堂练习</span></div>
+          <div class="e-toc-row"><span class="num">07</span><span>总结</span></div>
+        </div>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>03</strong></footer>
+  </div>
+</section>
+<section class="slide dark" data-layout="ENT-CHAPTER" data-slide-type="chapter" data-text-density="low" data-title="01 为什么第一版不能靠感觉判断" data-route="slide_type=chapter;item_count=1;text_density=low;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CHAPTER</span></div>
+      <div class="right">MODULE 01 / 07</div>
+    </header>
+
+    <div class="e-grid-12" style="min-height:0;align-items:center">
+      <div class="span-4"><div class="e-kpi" data-anim>01</div></div>
+      <div class="span-7 e-stack" data-anim style="--i:1">
+        <div class="e-kicker">FIRST QUESTION</div>
+        <h2 class="e-title-xl">为什么第一版不能靠感觉判断？</h2>
+        <p class="e-lead">先建立判断标准，再讨论功能边界。否则第一版会被“想要的功能”拖大。</p>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>04</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-3" data-slide-type="concept" data-text-density="medium" data-title="第一版最先要回答的三个问题" data-route="slide_type=concept;item_count=3;text_density=medium;priority=conclusion">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CONCEPT</span></div>
+      <div class="right">MODULE 01 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack">
+        <div class="e-kicker">DECISION BEFORE FEATURE</div>
+        <h2 class="e-title-lg">第一版 AI 产品，最先回答的不是“功能多不多”</h2>
+        <p class="e-body">它更应该先回答：什么值得做、什么不同于普通功能、怎样判断做得好。</p>
+      </div>
+      <div class="e-three">
+        <article class="e-block" data-fit="item"><div class="num">01</div><h3>什么功能值得做？</h3><p>不是所有看起来有趣的能力，都值得进入第一版。</p></article>
+        <article class="e-block ink" data-fit="item"><div class="num">02</div><h3>AI 功能有什么不同？</h3><p>AI 输出有不确定性，功能完成不等于结果可用。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">03</div><h3>怎样判断做得好？</h3><p>要先定义用户成功，再定义 AI 输出质量。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>05</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-PRACTICE" data-slide-type="practice" data-text-density="medium" data-title="先判断哪些功能应该进入第一版" data-route="slide_type=practice;item_count=6;text_density=medium;priority=practice">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">PRACTICE</span></div>
+      <div class="right">MODULE 01 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-row" style="justify-content:space-between"><h2 class="e-title-lg">练习：AI 简历助手第一版应该做什么？</h2><div class="e-tag ink">05 MIN</div></div>
+      <p class="e-lead">假设你要做一个“AI 简历助手”，下面这些功能你会全部放进第一版吗？</p>
+      <div class="e-six">
+        <article class="e-block" data-fit="item"><div class="num">A</div><h3>帮用户修改错别字</h3><p>稳定、明确、用户能立即感知。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">B</div><h3>帮用户优化表达</h3><p>贴近核心任务，但要控制改写风险。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">C</div><h3>帮用户写自我评价</h3><p>价值高，但容易过度生成。</p></article>
+        <article class="e-block ink" data-fit="item"><div class="num">D</div><h3>给简历打分</h3><p>像判断器，解释成本和误导风险更高。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">E</div><h3>预测面试通过率</h3><p>缺少可靠依据，容易制造虚假确定性。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">F</div><h3>猜用户星座</h3><p>偏离任务目标，应直接排除。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>06</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-1" data-slide-type="concept" data-text-density="low" data-title="AI产品第一版的判断难点" data-route="slide_type=concept;item_count=1;text_density=low;priority=conclusion">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CLAIM</span></div>
+      <div class="right">MODULE 01 / 07</div>
+    </header>
+
+    <div class="e-split reverse" style="align-items:center">
+      <div class="e-stack">
+        <div class="e-kicker">KEY POINT</div>
+        <h2 class="e-title-xl">AI 产品最大的问题，<br>不是功能少，<br>而是判断更难。</h2>
+      </div>
+      <div class="e-ink-panel">
+        <h3 class="e-title-md">所以第一版不能靠“感觉不错”。</h3>
+        <p style="line-height:1.55;font-weight:500">必须先定义什么叫有用、什么叫可靠、什么叫可以上线，然后再决定功能范围。</p>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>07</strong></footer>
+  </div>
+</section>
+<section class="slide dark" data-layout="ENT-CHAPTER" data-slide-type="chapter" data-text-density="low" data-title="02 为什么 AI 产品要先定指标" data-route="slide_type=chapter;item_count=1;text_density=low;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CHAPTER</span></div>
+      <div class="right">MODULE 02 / 07</div>
+    </header>
+
+    <div class="e-grid-12" style="min-height:0;align-items:center">
+      <div class="span-4"><div class="e-kpi" data-anim>02</div></div>
+      <div class="span-7 e-stack" data-anim style="--i:1">
+        <div class="e-kicker">WHY METRICS FIRST</div>
+        <h2 class="e-title-xl">为什么 AI 产品要先定指标？</h2>
+        <p class="e-lead">AI 产品的问题不是“有没有做出来”，而是“输出是否稳定、用户是否敢用”。</p>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>08</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-4" data-slide-type="concept" data-text-density="medium" data-title="AI产品的不确定性" data-route="slide_type=concept;item_count=4;text_density=medium;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CONCEPT</span></div>
+      <div class="right">MODULE 02 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack">
+        <div class="e-kicker">AI UNCERTAINTY</div>
+        <h2 class="e-title-lg">AI 产品的“不确定性”比传统产品更强</h2>
+        <p class="e-body">传统产品常常是流程判断，AI 产品更像结果判断。</p>
+      </div>
+      <div class="e-four">
+        <article class="e-block" data-fit="item"><div class="num">01</div><h3>输出不是固定的</h3><p>同样输入，可能得到不完全一样的结果。</p></article>
+        <article class="e-block ink" data-fit="item"><div class="num">02</div><h3>质量会波动</h3><p>一次好不代表长期稳定，演示好不代表真实场景好。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">03</div><h3>体验很主观</h3><p>用户会用“像不像我想要的”判断 AI。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">04</div><h3>错误成本不同</h3><p>有些错只是体验问题，有些错会造成误导和风险。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>09</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-6" data-slide-type="content" data-text-density="medium" data-title="AI产品常见的不确定性" data-route="slide_type=content;item_count=6;text_density=medium;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">DETAIL</span></div>
+      <div class="right">MODULE 02 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack">
+        <div class="e-kicker">COMMON SIGNALS</div>
+        <h2 class="e-title-lg">这些情况都会让“感觉不错”失效</h2>
+      </div>
+      <div class="e-six">
+        <article class="e-block" data-fit="item"><div class="num">01</div><h3>同样输入，输出可能不同</h3><p>结果随机性会影响用户信任。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">02</div><h3>用户不一定判断好坏</h3><p>用户可能无法立刻识别输出是否可靠。</p></article>
+        <article class="e-block ink" data-fit="item"><div class="num">03</div><h3>Demo 场景不等于真实场景</h3><p>样例表现好，不代表上线后仍然好。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">04</div><h3>正确率高，体验仍可能差</h3><p>可用性、表达方式和控制感也会影响采用。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">05</div><h3>AI 错误不一定显眼</h3><p>隐性错误更难被用户及时发现。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">06</div><h3>改进方向不易判断</h3><p>是模型、提示词、交互还是产品目标出了问题？</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>10</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-COMPARE" data-slide-type="comparison" data-text-density="medium" data-title="传统产品指标与AI产品指标的差异" data-route="slide_type=comparison;item_count=2;text_density=medium;has_comparison=true;priority=conclusion">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">COMPARE</span></div>
+      <div class="right">MODULE 02 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">TRADITIONAL VS AI</div><h2 class="e-title-lg">传统产品看“有没有完成”，AI 产品还要看“输出能不能被信任”</h2></div>
+      <div class="e-compare">
+        <article class="e-block" data-fit="item"><div class="num">A</div><h3>传统产品</h3><p>重点看是否点击、是否提交、是否转化、是否完成流程。功能完成通常意味着结果确定。</p></article>
+        <div class="e-vrule"></div>
+        <article class="e-block ink" data-fit="item"><div class="num">B</div><h3>AI 产品</h3><p>除完成流程外，还要看输出是否准确、是否稳定、用户是否采纳、失败时是否可控。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>11</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-3" data-slide-type="concept" data-text-density="medium" data-title="指标不是统计报表，而是判断标准" data-route="slide_type=concept;item_count=3;text_density=medium;priority=conclusion">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CONCEPT</span></div>
+      <div class="right">MODULE 02 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">WHAT METRICS DO</div><h2 class="e-title-lg">指标不是为了汇报好看，而是逼我们提前定义判断标准</h2></div>
+      <div class="e-three">
+        <article class="e-block" data-fit="item"><div class="num">01</div><h3>什么叫用户成功？</h3><p>用户是否真的完成了原本想完成的任务。</p></article>
+        <article class="e-block ink" data-fit="item"><div class="num">02</div><h3>什么叫 AI 输出质量好？</h3><p>输出是否准确、可用、稳定，并且符合任务上下文。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">03</div><h3>什么叫可以上线？</h3><p>达到最低通过线，且失败场景有兜底处理。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>12</strong></footer>
+  </div>
+</section>
+<section class="slide dark" data-layout="ENT-CHAPTER" data-slide-type="chapter" data-text-density="low" data-title="03 怎么定义 AI 产品核心指标" data-route="slide_type=chapter;item_count=1;text_density=low;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CHAPTER</span></div>
+      <div class="right">MODULE 03 / 07</div>
+    </header>
+
+    <div class="e-grid-12" style="min-height:0;align-items:center">
+      <div class="span-4"><div class="e-kpi" data-anim>03</div></div>
+      <div class="span-7 e-stack" data-anim style="--i:1">
+        <div class="e-kicker">METRIC METHOD</div>
+        <h2 class="e-title-xl">怎么定义 AI 产品核心指标？</h2>
+        <p class="e-lead">不要从模型能力开始，而要从用户任务开始。</p>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>13</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-PROCESS" data-slide-type="process" data-text-density="medium" data-title="定义核心指标的四步链路" data-route="slide_type=process;item_count=4;text_density=medium;has_steps=true;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">PROCESS</span></div>
+      <div class="right">MODULE 03 / 07</div>
+    </header>
+
+    <div class="e-split">
+      <div class="e-stack"><div class="e-kicker">TASK TO LAUNCH LINE</div><h2 class="e-title-lg">任务 → 目标 → 指标 → 通过线</h2><p class="e-body">这条链路把抽象的 AI 能力，转成可以上线前判断的标准。</p></div>
+      <div class="e-process">
+        <article class="e-step"><div class="num">01</div><div><h3>用户任务</h3><p class="e-body-sm">用户原本想完成什么具体事情？</p></div></article>
+        <article class="e-step"><div class="num">02</div><div><h3>核心目标</h3><p class="e-body-sm">AI 介入后，用户应该变得更快、更好还是更省心？</p></div></article>
+        <article class="e-step active"><div class="num">03</div><div><h3>核心指标</h3><p class="e-body-sm">用哪些信号判断目标是否达成？</p></div></article>
+        <article class="e-step"><div class="num">04</div><div><h3>通过线</h3><p class="e-body-sm">上线前最低要达到什么标准？</p></div></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>14</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-COMPARE" data-slide-type="comparison" data-text-density="medium" data-title="先定义用户任务，而不是 AI 能力" data-route="slide_type=comparison;item_count=2;text_density=medium;has_comparison=true;priority=conclusion">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">COMPARE</span></div>
+      <div class="right">MODULE 03 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">TASK FIRST</div><h2 class="e-title-lg">第一步：先定义用户任务，而不是 AI 能力</h2></div>
+      <div class="e-compare">
+        <article class="e-block" data-fit="item"><div class="num">NO</div><h3>从能力出发</h3><p>“我们要做一个能生成简历的 AI。” 这个说法太宽，容易把功能范围无限放大。</p></article>
+        <div class="e-vrule"></div>
+        <article class="e-block ink" data-fit="item"><div class="num">YES</div><h3>从任务出发</h3><p>“用户已经有简历草稿，希望更快修改成更专业、更容易投递的版本。” 这个任务更可判断。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>15</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-6" data-slide-type="content" data-text-density="medium" data-title="AI简历助手的核心目标和信号" data-route="slide_type=content;item_count=6;text_density=medium;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">SIGNALS</span></div>
+      <div class="right">MODULE 03 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">RESUME ASSISTANT EXAMPLE</div><h2 class="e-title-lg">核心目标：让用户更快得到一份可投递的简历</h2></div>
+      <div class="e-six">
+        <article class="e-block ink" data-fit="item"><div class="num">GOAL</div><h3>可投递</h3><p>结果不是“生成了一段话”，而是用户愿意拿去投递。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">01</div><h3>修改建议采纳率</h3><p>用户是否接受 AI 的修改建议。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">02</div><h3>人工二次修改减少</h3><p>AI 是否减少用户重复改写成本。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">03</div><h3>导出 / 投递比例</h3><p>用户是否真的进入后续使用动作。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">04</div><h3>重复指令减少</h3><p>用户是否少说“再专业一点”“再短一点”。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">05</div><h3>主观质量反馈</h3><p>用户是否认为结果“更专业”“更像自己”。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>16</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-4" data-slide-type="content" data-text-density="medium" data-title="把指标变成上线前通过线" data-route="slide_type=content;item_count=4;text_density=medium;priority=conclusion">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">GATE</span></div>
+      <div class="right">MODULE 03 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">LAUNCH PASS LINE</div><h2 class="e-title-lg">指标必须有通过线，否则无法判断第一版是否能上线</h2></div>
+      <div class="e-four">
+        <article class="e-block ink" data-fit="item"><div class="num">01</div><h3>误改超过 20%</h3><p>如果 AI 经常把用户原意改错，就不能上线。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">02</div><h3>采纳率低于 30%</h3><p>说明建议没有被用户认为有价值。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">03</div><h3>用户频繁撤销</h3><p>说明 AI 输出和用户期望之间存在明显偏差。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">04</div><h3>没有导出或投递</h3><p>说明看起来完成了，但没有进入真实业务动作。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>17</strong></footer>
+  </div>
+</section>
+<section class="slide dark" data-layout="ENT-CHAPTER" data-slide-type="chapter" data-text-density="low" data-title="04 AI 产品的指标看哪几类" data-route="slide_type=chapter;item_count=1;text_density=low;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CHAPTER</span></div>
+      <div class="right">MODULE 04 / 07</div>
+    </header>
+
+    <div class="e-grid-12" style="min-height:0;align-items:center">
+      <div class="span-4"><div class="e-kpi" data-anim>04</div></div>
+      <div class="span-7 e-stack" data-anim style="--i:1">
+        <div class="e-kicker">METRIC CATEGORIES</div>
+        <h2 class="e-title-xl">AI 产品的指标看哪几类？</h2>
+        <p class="e-lead">不能只看模型准确率，还要看用户是否成功、是否信任、失败是否可控。</p>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>18</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-4" data-slide-type="content" data-text-density="medium" data-title="四类指标对应四个问题" data-route="slide_type=content;item_count=4;text_density=medium;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CATEGORIES</span></div>
+      <div class="right">MODULE 04 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">FOUR QUESTIONS</div><h2 class="e-title-lg">AI 产品指标，本质上是在回答四个问题</h2></div>
+      <div class="e-four">
+        <article class="e-block" data-fit="item"><div class="num">01</div><h3>用户有没有更好完成任务？</h3><p>看用户成功，而不是只看功能是否被点开。</p></article>
+        <article class="e-block ink" data-fit="item"><div class="num">02</div><h3>AI 输出是否足够可靠？</h3><p>看准确性、稳定性和可用性。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">03</div><h3>用户是否敢用？</h3><p>看采纳、撤销、手动修改和信任反馈。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">04</div><h3>出了问题能否兜底？</h3><p>看风险识别、错误提示和人工接管。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>19</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-COMPARE" data-slide-type="comparison" data-text-density="medium" data-title="用户成功指标与AI输出质量指标" data-route="slide_type=comparison;item_count=2;text_density=medium;has_comparison=true;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">COMPARE</span></div>
+      <div class="right">MODULE 04 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">SUCCESS + QUALITY</div><h2 class="e-title-lg">先看用户有没有成功，再看 AI 输出是否合格</h2></div>
+      <div class="e-compare">
+        <article class="e-block" data-fit="item"><div class="num">01</div><h3>用户成功指标</h3><p>任务完成率、完成时间、采纳率、导出或发布比例、二次修改减少。它回答“用户是否真的变好了”。</p></article>
+        <div class="e-vrule"></div>
+        <article class="e-block ink" data-fit="item"><div class="num">02</div><h3>AI 输出质量指标</h3><p>准确率、相关性、事实错误率、一致性、格式可用性。它回答“AI 给出的东西能不能用”。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>20</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-COMPARE" data-slide-type="comparison" data-text-density="medium" data-title="用户信任指标与风险兜底指标" data-route="slide_type=comparison;item_count=2;text_density=medium;has_comparison=true;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">COMPARE</span></div>
+      <div class="right">MODULE 04 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">TRUST + FALLBACK</div><h2 class="e-title-lg">AI 不只要会答，还要让用户敢用、出错可控</h2></div>
+      <div class="e-compare">
+        <article class="e-block" data-fit="item"><div class="num">03</div><h3>用户信任指标</h3><p>采纳率、撤销率、手动修改率、重复追问次数、负反馈原因。它回答“用户是否相信这次输出”。</p></article>
+        <div class="e-vrule"></div>
+        <article class="e-block ink" data-fit="item"><div class="num">04</div><h3>风险兜底指标</h3><p>高风险输出拦截率、人工接管比例、错误提示覆盖率、敏感场景失败处理。它回答“出了问题怎么办”。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>21</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-1" data-slide-type="concept" data-text-density="low" data-title="不能只看模型准确率" data-route="slide_type=concept;item_count=1;text_density=low;priority=conclusion">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CLAIM</span></div>
+      <div class="right">MODULE 04 / 07</div>
+    </header>
+
+    <div class="e-split" style="align-items:center">
+      <div class="e-stack"><div class="e-kicker">BALANCED VIEW</div><h2 class="e-title-xl">只看模型准确率，<br>不足以判断 AI 产品好不好。</h2></div>
+      <div class="e-accent-panel">
+        <h3 class="e-title-md">产品指标必须覆盖“结果、质量、信任、风险”。</h3>
+        <p style="line-height:1.55;font-weight:500">模型表现是底座，但用户是否能完成任务，才是产品是否成立的关键。</p>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>22</strong></footer>
+  </div>
+</section>
+<section class="slide dark" data-layout="ENT-CHAPTER" data-slide-type="chapter" data-text-density="low" data-title="05 怎么用指标收敛功能范围" data-route="slide_type=chapter;item_count=1;text_density=low;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CHAPTER</span></div>
+      <div class="right">MODULE 05 / 07</div>
+    </header>
+
+    <div class="e-grid-12" style="min-height:0;align-items:center">
+      <div class="span-4"><div class="e-kpi" data-anim>05</div></div>
+      <div class="span-7 e-stack" data-anim style="--i:1">
+        <div class="e-kicker">SCOPE CONTROL</div>
+        <h2 class="e-title-xl">怎么用指标收敛功能范围？</h2>
+        <p class="e-lead">用指标把“看起来都想做”变成“第一版只做最该做的”。</p>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>23</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-PROCESS" data-slide-type="process" data-text-density="medium" data-title="从目标到功能选择" data-route="slide_type=process;item_count=4;text_density=medium;has_steps=true;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">PROCESS</span></div>
+      <div class="right">MODULE 05 / 07</div>
+    </header>
+
+    <div class="e-split">
+      <div class="e-stack"><div class="e-kicker">SCOPE ROUTE</div><h2 class="e-title-lg">目标 → 指标 → 通过线 → 功能选择</h2><p class="e-body">第一版范围不是拍脑袋砍功能，而是把每个功能放回核心目标里判断。</p></div>
+      <div class="e-process">
+        <article class="e-step"><div class="num">01</div><div><h3>目标</h3><p class="e-body-sm">这个产品第一版要帮用户达成什么？</p></div></article>
+        <article class="e-step"><div class="num">02</div><div><h3>指标</h3><p class="e-body-sm">用什么信号验证目标是否达成？</p></div></article>
+        <article class="e-step active"><div class="num">03</div><div><h3>通过线</h3><p class="e-body-sm">最低可接受标准是什么？</p></div></article>
+        <article class="e-step"><div class="num">04</div><div><h3>功能选择</h3><p class="e-body-sm">做、弱化、延后，还是砍掉。</p></div></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>24</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-4" data-slide-type="content" data-text-density="medium" data-title="四种功能处理方式" data-route="slide_type=content;item_count=4;text_density=medium;priority=conclusion">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">DECIDE</span></div>
+      <div class="right">MODULE 05 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">DO / WEAKEN / DELAY / CUT</div><h2 class="e-title-lg">用指标决定功能处理方式</h2></div>
+      <div class="e-four">
+        <article class="e-block ink" data-fit="item"><div class="num">DO</div><h3>必须做</h3><p>直接支撑核心指标，且稳定性能够被验证。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">LOW</div><h3>弱化做</h3><p>有价值但容易误导，先做成建议、草稿或可编辑结果。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">WAIT</div><h3>延后做</h3><p>价值可能存在，但需要更多数据、场景或能力成熟。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">CUT</div><h3>直接砍掉</h3><p>不支撑核心目标，或会放大风险和用户困惑。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>25</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-3" data-slide-type="concept" data-text-density="medium" data-title="判断一个功能是否进入第一版的三个问题" data-route="slide_type=concept;item_count=3;text_density=medium;priority=structure">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">QUESTIONS</span></div>
+      <div class="right">MODULE 05 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">V1 FILTER</div><h2 class="e-title-lg">每个功能都要过 3 个问题</h2></div>
+      <div class="e-three">
+        <article class="e-block" data-fit="item"><div class="num">01</div><h3>它是否直接帮助核心目标？</h3><p>不能只因为“能做”就进入第一版。</p></article>
+        <article class="e-block ink" data-fit="item"><div class="num">02</div><h3>它是否能稳定达到指标？</h3><p>不稳定的功能，要么弱化，要么延后。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">03</div><h3>它会不会让用户误解 AI 能力？</h3><p>会制造过度信任或误导时，不应作为第一版主功能。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>26</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-5" data-slide-type="case" data-text-density="medium" data-title="AI简历助手的功能收敛示例" data-route="slide_type=case;item_count=5;text_density=medium;priority=case">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CASE</span></div>
+      <div class="right">MODULE 05 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">RESUME ASSISTANT DECISION</div><h2 class="e-title-lg">同一组功能，用指标判断后会得到不同处理</h2></div>
+      <div class="e-grid-12" style="min-height:0">
+        <article class="e-block ink span-4" data-fit="item"><div class="num">做</div><h3>错别字修改 / 表达润色</h3><p>直接服务“更专业、更可投递”，也更容易验证采纳和撤销。</p></article>
+        <div class="span-8 e-four">
+          <article class="e-block" data-fit="item"><div class="num">弱</div><h3>写自我评价</h3><p>可以做，但先给结构、选项和可编辑草稿。</p></article>
+          <article class="e-block" data-fit="item"><div class="num">延</div><h3>简历打分</h3><p>评分容易被当成权威判断，解释成本高。</p></article>
+          <article class="e-block" data-fit="item"><div class="num">延</div><h3>预测通过率</h3><p>缺少可靠数据支撑，容易给出虚假确定性。</p></article>
+          <article class="e-block" data-fit="item"><div class="num">砍</div><h3>猜星座</h3><p>不服务核心目标，应直接排除。</p></article>
+        </div>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>27</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-COMPARE" data-slide-type="comparison" data-text-density="medium" data-title="AI第一版应该扮演什么角色" data-route="slide_type=comparison;item_count=2;text_density=medium;has_comparison=true;priority=conclusion">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">COMPARE</span></div>
+      <div class="right">MODULE 05 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">V1 ROLE</div><h2 class="e-title-lg">第一版 AI 产品，应该降低承诺，而不是放大权威感</h2></div>
+      <div class="e-compare">
+        <article class="e-block ink" data-fit="item"><div class="num">YES</div><h3>先做助手、建议者、草稿生成器</h3><p>让用户保留判断权，AI 输出可编辑、可撤销、可解释。</p></article>
+        <div class="e-vrule"></div>
+        <article class="e-block" data-fit="item"><div class="num">NO</div><h3>避免一上来做评委、预测器、权威判断者</h3><p>这类功能对准确性、解释性和风险兜底要求更高。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>28</strong></footer>
+  </div>
+</section>
+<section class="slide dark" data-layout="ENT-CHAPTER" data-slide-type="chapter" data-text-density="low" data-title="06 课堂练习" data-route="slide_type=chapter;item_count=1;text_density=low;priority=practice">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CHAPTER</span></div>
+      <div class="right">MODULE 06 / 07</div>
+    </header>
+
+    <div class="e-grid-12" style="min-height:0;align-items:center">
+      <div class="span-4"><div class="e-kpi" data-anim>06</div></div>
+      <div class="span-7 e-stack" data-anim style="--i:1">
+        <div class="e-kicker">WORKSHOP</div>
+        <h2 class="e-title-xl">课堂练习：AI 课堂笔记助手</h2>
+        <p class="e-lead">用同一套指标方法，判断第一版应该做什么。</p>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>29</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-PRACTICE" data-slide-type="practice" data-text-density="medium" data-title="AI课堂笔记助手练习" data-route="slide_type=practice;item_count=5;text_density=medium;priority=practice">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">PRACTICE</span></div>
+      <div class="right">MODULE 06 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-row" style="justify-content:space-between"><h2 class="e-title-lg">练习题：AI 课堂笔记助手</h2><div class="e-tag ink">08 MIN</div></div>
+      <p class="e-lead">目标用户：学生。目标：课后更快复习。请从功能池中选择第一版范围。</p>
+      <div class="e-two">
+        <div class="e-practice-zone">
+          <span class="e-tag">FEATURE POOL</span>
+          <div class="e-lines"><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="e-body-sm">自动总结 / 生成思维导图 / 用 Rap 讲知识点 / 给老师打分 / 生成复习题</p>
+        </div>
+        <div class="e-practice-zone">
+          <span class="e-tag line">YOUR DECISION</span>
+          <div class="e-lines"><span></span><span></span><span></span><span></span></div>
+          <p class="e-body-sm">先写核心目标，再写 3 个指标，最后决定做、弱化、延后或砍掉。</p>
+        </div>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>30</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-CONTENT-4" data-slide-type="case" data-text-density="medium" data-title="课堂练习参考答案" data-route="slide_type=case;item_count=4;text_density=medium;priority=case">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">ANSWER</span></div>
+      <div class="right">MODULE 06 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">REFERENCE ANSWER</div><h2 class="e-title-lg">优先做能直接帮助“课后复习”的功能</h2></div>
+      <div class="e-four">
+        <article class="e-block ink" data-fit="item"><div class="num">做</div><h3>自动总结</h3><p>直接服务复习效率，能用采纳率和二次修改判断质量。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">做</div><h3>生成复习题</h3><p>帮助用户检验掌握情况，和学习目标强相关。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">延</div><h3>生成思维导图</h3><p>可能有价值，但结构质量和学科适配需要更多验证。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">砍</div><h3>Rap / 老师打分</h3><p>趣味或评价不等于复习效果，第一版不应承担。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>31</strong></footer>
+  </div>
+</section>
+<section class="slide dark" data-layout="ENT-CHAPTER" data-slide-type="chapter" data-text-density="low" data-title="07 总结" data-route="slide_type=chapter;item_count=1;text_density=low;priority=summary">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">CHAPTER</span></div>
+      <div class="right">MODULE 07 / 07</div>
+    </header>
+
+    <div class="e-grid-12" style="min-height:0;align-items:center">
+      <div class="span-4"><div class="e-kpi" data-anim>07</div></div>
+      <div class="span-7 e-stack" data-anim style="--i:1">
+        <div class="e-kicker">RECAP</div>
+        <h2 class="e-title-xl">总结：指标是尺子，收敛是边界</h2>
+        <p class="e-lead">先知道怎么衡量，再决定第一版做多大。</p>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>32</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-COMPARE" data-slide-type="summary" data-text-density="low" data-title="指标是尺子，收敛是边界" data-route="slide_type=summary;item_count=2;text_density=low;has_comparison=true;priority=summary">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">SUMMARY</span></div>
+      <div class="right">MODULE 07 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-stack"><div class="e-kicker">METAPHOR</div><h2 class="e-title-xl">指标是尺子，<br>收敛是边界。</h2></div>
+      <div class="e-compare">
+        <article class="e-block" data-fit="item"><div class="num">尺</div><h3>指标告诉我们：什么叫好</h3><p>它让团队不再只凭主观感觉判断 AI 是否有用。</p></article>
+        <div class="e-vrule"></div>
+        <article class="e-block ink" data-fit="item"><div class="num">界</div><h3>收敛告诉我们：什么先不做</h3><p>它让第一版聚焦在可验证、可上线、可承担风险的范围内。</p></article>
+      </div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>33</strong></footer>
+  </div>
+</section>
+<section class="slide" data-layout="ENT-SUMMARY" data-slide-type="summary" data-text-density="medium" data-title="四句关键结论" data-route="slide_type=summary;item_count=4;text_density=medium;priority=summary">
+  <div class="e-canvas">
+    <header class="e-chrome">
+      <div class="left"><span>AI PRODUCT TRAINING</span><span class="e-tag">RECAP</span></div>
+      <div class="right">MODULE 07 / 07</div>
+    </header>
+
+    <div class="e-frame">
+      <div class="e-row" style="justify-content:space-between"><h2 class="e-title-lg">最后记住 4 句话</h2><div class="e-tag ink">END</div></div>
+      <div class="e-four">
+        <article class="e-block" data-fit="item"><div class="num">01</div><h3>AI 产品不要先比功能多</h3><p>先比是否真正帮助用户完成任务。</p></article>
+        <article class="e-block ink" data-fit="item"><div class="num">02</div><h3>核心指标要围绕用户成功</h3><p>模型指标只是其中一部分。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">03</div><h3>上线前必须有通过线</h3><p>否则无法判断第一版是否足够可靠。</p></article>
+        <article class="e-block" data-fit="item"><div class="num">04</div><h3>功能范围要用指标收敛</h3><p>第一版先做确定、稳定、可解释的能力。</p></article>
+      </div>
+      <div class="e-accent-panel"><strong>THANK YOU</strong> / 欢迎交流</div>
+    </div>
+    <footer class="e-foot"><span>METRICS / SCOPE</span><strong>34</strong></footer>
+  </div>
+</section>
+</main>
+<nav id="nav" aria-label="Slide navigation"></nav>
+<div id="counter" aria-live="polite"></div>
+<div id="overview" aria-label="Slide overview"></div>
+<script>
+(function(){
+  const deck = document.getElementById('deck');
+  const slides = [...document.querySelectorAll('.slide')];
+  const nav = document.getElementById('nav');
+  const counter = document.getElementById('counter');
+  const overview = document.getElementById('overview');
+  let idx = 0;
+  let wheelLock = false;
+  let touchX = 0;
+
+  slides.forEach((slide, i)=>{
+    slide.dataset.index = String(i);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `Go to slide ${i + 1}`);
+    b.addEventListener('click', ()=>go(i));
+    nav.appendChild(b);
+
+    const c = document.createElement('button');
+    c.type = 'button';
+    c.className = 'ov-card';
+    c.innerHTML = `<div class="ov-num">${String(i + 1).padStart(2,'0')}</div><div class="ov-title">${slide.dataset.title || slide.dataset.layout || 'Untitled slide'}</div>`;
+    c.addEventListener('click', ()=>{ overview.classList.remove('open'); go(i); });
+    overview.appendChild(c);
+  });
+
+  function updateTheme(slide){
+    document.body.classList.toggle('dark-bg', slide.classList.contains('dark') || slide.classList.contains('accent'));
+  }
+
+  function go(next){
+    idx = Math.max(0, Math.min(slides.length - 1, next));
+    deck.style.transform = `translateX(${-idx * 100}vw)`;
+    slides.forEach((s,i)=>s.classList.toggle('is-active', i === idx));
+    [...nav.children].forEach((b,i)=>b.classList.toggle('active', i === idx));
+    [...overview.children].forEach((b,i)=>b.classList.toggle('active', i === idx));
+    counter.textContent = slides.length ? `${String(idx + 1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}` : '00 / 00';
+    updateTheme(slides[idx] || document.body);
+  }
+
+  window.addEventListener('keydown', e=>{
+    if(e.key === 'Escape'){ overview.classList.toggle('open'); return; }
+    if(overview.classList.contains('open') && (e.key === 'Enter' || e.key === ' ')){ overview.classList.remove('open'); return; }
+    if(['ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); go(idx + 1); }
+    if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); go(idx - 1); }
+    if(e.key === 'Home'){ e.preventDefault(); go(0); }
+    if(e.key === 'End'){ e.preventDefault(); go(slides.length - 1); }
+  });
+
+  window.addEventListener('wheel', e=>{
+    if(wheelLock || Math.abs(e.deltaX) + Math.abs(e.deltaY) < 20) return;
+    wheelLock = true;
+    go(idx + (e.deltaY > 0 || e.deltaX > 0 ? 1 : -1));
+    setTimeout(()=>wheelLock = false, 720);
+  }, {passive:true});
+
+  window.addEventListener('touchstart', e=>{ touchX = e.touches[0]?.clientX || 0; }, {passive:true});
+  window.addEventListener('touchend', e=>{
+    const end = e.changedTouches[0]?.clientX || touchX;
+    const d = end - touchX;
+    if(Math.abs(d) > 48) go(idx + (d < 0 ? 1 : -1));
+  }, {passive:true});
+
+  go(0);
+})();
+</script>
+</body>
+</html>
